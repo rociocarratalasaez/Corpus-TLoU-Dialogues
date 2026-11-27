@@ -1,6 +1,6 @@
 # Data Provenance and Usage
 
-According to the original README, the source corpus, CORPUS-TLOU-DIALOGUES, contains 2,077 dialogues from The Last of Us, including some from its second installment. The corpus is attributed to Noemí Merayo, Rosalía Cotelo, and Rocío Carratalá-Sáez (2026).
+The corpus, CORPUS-TLOU-DIALOGUES, contains 2,077 dialogues from The Last of Us, including some from its second installment. The corpus is attributed to Noemí Merayo, Rosalía Cotelo, and Rocío Carratalá-Sáez (2026).
 
 The declared corpus license is [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/): retain attribution, indicate modifications, use the material for noncommercial purposes, and share adaptations under the same license. The full legal text is included in `LICENSE`.
 
