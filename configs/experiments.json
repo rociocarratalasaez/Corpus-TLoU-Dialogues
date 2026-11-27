@@ -1,0 +1,2107 @@
+{
+  "scope": "Reproduction configurations, not an execution/results inventory",
+  "conditions": [
+    {
+      "id": "gpt-4.1_zero_shot_emotion",
+      "model_alias": "gpt-4.1",
+      "model_id": "gpt-4.1-2025-04-14",
+      "revision": null,
+      "task": "emotion",
+      "regime": "zero_shot",
+      "parser": "label-only-v1",
+      "data_manifest": "configs/gemma4_controlled_data.sha256",
+      "train_rows": 1455,
+      "validation_rows": 313,
+      "test_rows": 309,
+      "configuration_evidence": "exported source and launch scripts; configuration does not certify a completed experiment",
+      "example_seed": null,
+      "example_train_index": null,
+      "generation": {
+        "temperature": 0.0,
+        "max_tokens": 20,
+        "api_sampling_seed": null
+      },
+      "profile": "GPT-ICL",
+      "commands": [
+        "python scripts/01_gpt_zero_shot.py --model gpt-4.1 --task emotion --shots 0 --example_seed 42"
+      ]
+    },
+    {
+      "id": "gpt-4.1_zero_shot_polarity",
+      "model_alias": "gpt-4.1",
+      "model_id": "gpt-4.1-2025-04-14",
+      "revision": null,
+      "task": "polarity",
+      "regime": "zero_shot",
+      "parser": "label-only-v1",
+      "data_manifest": "configs/gemma4_controlled_data.sha256",
+      "train_rows": 1455,
+      "validation_rows": 313,
+      "test_rows": 309,
+      "configuration_evidence": "exported source and launch scripts; configuration does not certify a completed experiment",
+      "example_seed": null,
+      "example_train_index": null,
+      "generation": {
+        "temperature": 0.0,
+        "max_tokens": 20,
+        "api_sampling_seed": null
+      },
+      "profile": "GPT-ICL",
+      "commands": [
+        "python scripts/01_gpt_zero_shot.py --model gpt-4.1 --task polarity --shots 0 --example_seed 42"
+      ]
+    },
+    {
+      "id": "gpt-4.1_one_shot_emotion",
+      "model_alias": "gpt-4.1",
+      "model_id": "gpt-4.1-2025-04-14",
+      "revision": null,
+      "task": "emotion",
+      "regime": "one_shot",
+      "parser": "label-only-v1",
+      "data_manifest": "configs/gemma4_controlled_data.sha256",
+      "train_rows": 1455,
+      "validation_rows": 313,
+      "test_rows": 309,
+      "configuration_evidence": "exported source and launch scripts; configuration does not certify a completed experiment",
+      "example_seed": 42,
+      "example_train_index": 1309,
+      "generation": {
+        "temperature": 0.0,
+        "max_tokens": 20,
+        "api_sampling_seed": null
+      },
+      "profile": "GPT-ICL",
+      "commands": [
+        "python scripts/01_gpt_zero_shot.py --model gpt-4.1 --task emotion --shots 1 --example_seed 42"
+      ]
+    },
+    {
+      "id": "gpt-4.1_one_shot_polarity",
+      "model_alias": "gpt-4.1",
+      "model_id": "gpt-4.1-2025-04-14",
+      "revision": null,
+      "task": "polarity",
+      "regime": "one_shot",
+      "parser": "label-only-v1",
+      "data_manifest": "configs/gemma4_controlled_data.sha256",
+      "train_rows": 1455,
+      "validation_rows": 313,
+      "test_rows": 309,
+      "configuration_evidence": "exported source and launch scripts; configuration does not certify a completed experiment",
+      "example_seed": 42,
+      "example_train_index": 1309,
+      "generation": {
+        "temperature": 0.0,
+        "max_tokens": 20,
+        "api_sampling_seed": null
+      },
+      "profile": "GPT-ICL",
+      "commands": [
+        "python scripts/01_gpt_zero_shot.py --model gpt-4.1 --task polarity --shots 1 --example_seed 42"
+      ]
+    },
+    {
+      "id": "gpt-4.1_fine_tuning_emotion",
+      "model_alias": "gpt-4.1",
+      "model_id": "gpt-4.1-2025-04-14",
+      "revision": null,
+      "task": "emotion",
+      "regime": "fine_tuning",
+      "parser": "label-only-v1",
+      "data_manifest": "configs/gemma4_controlled_data.sha256",
+      "train_rows": 1455,
+      "validation_rows": 313,
+      "test_rows": 309,
+      "configuration_evidence": "exported source and launch scripts; configuration does not certify a completed experiment",
+      "example_seed": null,
+      "example_train_index": null,
+      "generation": {
+        "temperature": 0.0,
+        "max_tokens": 20,
+        "api_sampling_seed": null
+      },
+      "training": {
+        "seed": 42,
+        "epochs": 3,
+        "effective_batch_size": 8,
+        "batch_size": 8,
+        "learning_rate_multiplier": 2.0
+      },
+      "profile": "GPT-SFT",
+      "commands": [
+        "python scripts/02_gpt_fine_tuning.py --mode create_job --base_model gpt-4.1 --task emotion --n_epochs 3 --batch_size 8 --learning_rate_multiplier 2.0 --seed 42",
+        "python scripts/02_gpt_fine_tuning.py --mode evaluate --base_model gpt-4.1 --task emotion --ft_model_id \"$FT_MODEL_ID\""
+      ],
+      "prerequisites": [
+        "OPENAI_API_KEY set externally",
+        "For evaluation: wait for successful training and set FT_MODEL_ID to its returned model ID"
+      ]
+    },
+    {
+      "id": "gpt-4.1_fine_tuning_polarity",
+      "model_alias": "gpt-4.1",
+      "model_id": "gpt-4.1-2025-04-14",
+      "revision": null,
+      "task": "polarity",
+      "regime": "fine_tuning",
+      "parser": "label-only-v1",
+      "data_manifest": "configs/gemma4_controlled_data.sha256",
+      "train_rows": 1455,
+      "validation_rows": 313,
+      "test_rows": 309,
+      "configuration_evidence": "exported source and launch scripts; configuration does not certify a completed experiment",
+      "example_seed": null,
+      "example_train_index": null,
+      "generation": {
+        "temperature": 0.0,
+        "max_tokens": 20,
+        "api_sampling_seed": null
+      },
+      "training": {
+        "seed": 42,
+        "epochs": 3,
+        "effective_batch_size": 8,
+        "batch_size": 8,
+        "learning_rate_multiplier": 2.0
+      },
+      "profile": "GPT-SFT",
+      "commands": [
+        "python scripts/02_gpt_fine_tuning.py --mode create_job --base_model gpt-4.1 --task polarity --n_epochs 3 --batch_size 8 --learning_rate_multiplier 2.0 --seed 42",
+        "python scripts/02_gpt_fine_tuning.py --mode evaluate --base_model gpt-4.1 --task polarity --ft_model_id \"$FT_MODEL_ID\""
+      ],
+      "prerequisites": [
+        "OPENAI_API_KEY set externally",
+        "For evaluation: wait for successful training and set FT_MODEL_ID to its returned model ID"
+      ]
+    },
+    {
+      "id": "gpt-4.1-mini_zero_shot_emotion",
+      "model_alias": "gpt-4.1-mini",
+      "model_id": "gpt-4.1-mini-2025-04-14",
+      "revision": null,
+      "task": "emotion",
+      "regime": "zero_shot",
+      "parser": "label-only-v1",
+      "data_manifest": "configs/gemma4_controlled_data.sha256",
+      "train_rows": 1455,
+      "validation_rows": 313,
+      "test_rows": 309,
+      "configuration_evidence": "exported source and launch scripts; configuration does not certify a completed experiment",
+      "example_seed": null,
+      "example_train_index": null,
+      "generation": {
+        "temperature": 0.0,
+        "max_tokens": 20,
+        "api_sampling_seed": null
+      },
+      "profile": "GPT-ICL",
+      "commands": [
+        "python scripts/01_gpt_zero_shot.py --model gpt-4.1-mini --task emotion --shots 0 --example_seed 42"
+      ]
+    },
+    {
+      "id": "gpt-4.1-mini_zero_shot_polarity",
+      "model_alias": "gpt-4.1-mini",
+      "model_id": "gpt-4.1-mini-2025-04-14",
+      "revision": null,
+      "task": "polarity",
+      "regime": "zero_shot",
+      "parser": "label-only-v1",
+      "data_manifest": "configs/gemma4_controlled_data.sha256",
+      "train_rows": 1455,
+      "validation_rows": 313,
+      "test_rows": 309,
+      "configuration_evidence": "exported source and launch scripts; configuration does not certify a completed experiment",
+      "example_seed": null,
+      "example_train_index": null,
+      "generation": {
+        "temperature": 0.0,
+        "max_tokens": 20,
+        "api_sampling_seed": null
+      },
+      "profile": "GPT-ICL",
+      "commands": [
+        "python scripts/01_gpt_zero_shot.py --model gpt-4.1-mini --task polarity --shots 0 --example_seed 42"
+      ]
+    },
+    {
+      "id": "gpt-4.1-mini_one_shot_emotion",
+      "model_alias": "gpt-4.1-mini",
+      "model_id": "gpt-4.1-mini-2025-04-14",
+      "revision": null,
+      "task": "emotion",
+      "regime": "one_shot",
+      "parser": "label-only-v1",
+      "data_manifest": "configs/gemma4_controlled_data.sha256",
+      "train_rows": 1455,
+      "validation_rows": 313,
+      "test_rows": 309,
+      "configuration_evidence": "exported source and launch scripts; configuration does not certify a completed experiment",
+      "example_seed": 42,
+      "example_train_index": 1309,
+      "generation": {
+        "temperature": 0.0,
+        "max_tokens": 20,
+        "api_sampling_seed": null
+      },
+      "profile": "GPT-ICL",
+      "commands": [
+        "python scripts/01_gpt_zero_shot.py --model gpt-4.1-mini --task emotion --shots 1 --example_seed 42"
+      ]
+    },
+    {
+      "id": "gpt-4.1-mini_one_shot_polarity",
+      "model_alias": "gpt-4.1-mini",
+      "model_id": "gpt-4.1-mini-2025-04-14",
+      "revision": null,
+      "task": "polarity",
+      "regime": "one_shot",
+      "parser": "label-only-v1",
+      "data_manifest": "configs/gemma4_controlled_data.sha256",
+      "train_rows": 1455,
+      "validation_rows": 313,
+      "test_rows": 309,
+      "configuration_evidence": "exported source and launch scripts; configuration does not certify a completed experiment",
+      "example_seed": 42,
+      "example_train_index": 1309,
+      "generation": {
+        "temperature": 0.0,
+        "max_tokens": 20,
+        "api_sampling_seed": null
+      },
+      "profile": "GPT-ICL",
+      "commands": [
+        "python scripts/01_gpt_zero_shot.py --model gpt-4.1-mini --task polarity --shots 1 --example_seed 42"
+      ]
+    },
+    {
+      "id": "gpt-4.1-mini_fine_tuning_emotion",
+      "model_alias": "gpt-4.1-mini",
+      "model_id": "gpt-4.1-mini-2025-04-14",
+      "revision": null,
+      "task": "emotion",
+      "regime": "fine_tuning",
+      "parser": "label-only-v1",
+      "data_manifest": "configs/gemma4_controlled_data.sha256",
+      "train_rows": 1455,
+      "validation_rows": 313,
+      "test_rows": 309,
+      "configuration_evidence": "exported source and launch scripts; configuration does not certify a completed experiment",
+      "example_seed": null,
+      "example_train_index": null,
+      "generation": {
+        "temperature": 0.0,
+        "max_tokens": 20,
+        "api_sampling_seed": null
+      },
+      "training": {
+        "seed": 42,
+        "epochs": 3,
+        "effective_batch_size": 8,
+        "batch_size": 8,
+        "learning_rate_multiplier": 2.0
+      },
+      "profile": "GPT-SFT",
+      "commands": [
+        "python scripts/02_gpt_fine_tuning.py --mode create_job --base_model gpt-4.1-mini --task emotion --n_epochs 3 --batch_size 8 --learning_rate_multiplier 2.0 --seed 42",
+        "python scripts/02_gpt_fine_tuning.py --mode evaluate --base_model gpt-4.1-mini --task emotion --ft_model_id \"$FT_MODEL_ID\""
+      ],
+      "prerequisites": [
+        "OPENAI_API_KEY set externally",
+        "For evaluation: wait for successful training and set FT_MODEL_ID to its returned model ID"
+      ]
+    },
+    {
+      "id": "gpt-4.1-mini_fine_tuning_polarity",
+      "model_alias": "gpt-4.1-mini",
+      "model_id": "gpt-4.1-mini-2025-04-14",
+      "revision": null,
+      "task": "polarity",
+      "regime": "fine_tuning",
+      "parser": "label-only-v1",
+      "data_manifest": "configs/gemma4_controlled_data.sha256",
+      "train_rows": 1455,
+      "validation_rows": 313,
+      "test_rows": 309,
+      "configuration_evidence": "exported source and launch scripts; configuration does not certify a completed experiment",
+      "example_seed": null,
+      "example_train_index": null,
+      "generation": {
+        "temperature": 0.0,
+        "max_tokens": 20,
+        "api_sampling_seed": null
+      },
+      "training": {
+        "seed": 42,
+        "epochs": 3,
+        "effective_batch_size": 8,
+        "batch_size": 8,
+        "learning_rate_multiplier": 2.0
+      },
+      "profile": "GPT-SFT",
+      "commands": [
+        "python scripts/02_gpt_fine_tuning.py --mode create_job --base_model gpt-4.1-mini --task polarity --n_epochs 3 --batch_size 8 --learning_rate_multiplier 2.0 --seed 42",
+        "python scripts/02_gpt_fine_tuning.py --mode evaluate --base_model gpt-4.1-mini --task polarity --ft_model_id \"$FT_MODEL_ID\""
+      ],
+      "prerequisites": [
+        "OPENAI_API_KEY set externally",
+        "For evaluation: wait for successful training and set FT_MODEL_ID to its returned model ID"
+      ]
+    },
+    {
+      "id": "gpt-4o-mini_zero_shot_emotion",
+      "model_alias": "gpt-4o-mini",
+      "model_id": "gpt-4o-mini-2024-07-18",
+      "revision": null,
+      "task": "emotion",
+      "regime": "zero_shot",
+      "parser": "label-only-v1",
+      "data_manifest": "configs/gemma4_controlled_data.sha256",
+      "train_rows": 1455,
+      "validation_rows": 313,
+      "test_rows": 309,
+      "configuration_evidence": "exported source and launch scripts; configuration does not certify a completed experiment",
+      "example_seed": null,
+      "example_train_index": null,
+      "generation": {
+        "temperature": 0.0,
+        "max_tokens": 20,
+        "api_sampling_seed": null
+      },
+      "profile": "GPT-ICL",
+      "commands": [
+        "python scripts/01_gpt_zero_shot.py --model gpt-4o-mini --task emotion --shots 0 --example_seed 42"
+      ]
+    },
+    {
+      "id": "gpt-4o-mini_zero_shot_polarity",
+      "model_alias": "gpt-4o-mini",
+      "model_id": "gpt-4o-mini-2024-07-18",
+      "revision": null,
+      "task": "polarity",
+      "regime": "zero_shot",
+      "parser": "label-only-v1",
+      "data_manifest": "configs/gemma4_controlled_data.sha256",
+      "train_rows": 1455,
+      "validation_rows": 313,
+      "test_rows": 309,
+      "configuration_evidence": "exported source and launch scripts; configuration does not certify a completed experiment",
+      "example_seed": null,
+      "example_train_index": null,
+      "generation": {
+        "temperature": 0.0,
+        "max_tokens": 20,
+        "api_sampling_seed": null
+      },
+      "profile": "GPT-ICL",
+      "commands": [
+        "python scripts/01_gpt_zero_shot.py --model gpt-4o-mini --task polarity --shots 0 --example_seed 42"
+      ]
+    },
+    {
+      "id": "gpt-4o-mini_one_shot_emotion",
+      "model_alias": "gpt-4o-mini",
+      "model_id": "gpt-4o-mini-2024-07-18",
+      "revision": null,
+      "task": "emotion",
+      "regime": "one_shot",
+      "parser": "label-only-v1",
+      "data_manifest": "configs/gemma4_controlled_data.sha256",
+      "train_rows": 1455,
+      "validation_rows": 313,
+      "test_rows": 309,
+      "configuration_evidence": "exported source and launch scripts; configuration does not certify a completed experiment",
+      "example_seed": 42,
+      "example_train_index": 1309,
+      "generation": {
+        "temperature": 0.0,
+        "max_tokens": 20,
+        "api_sampling_seed": null
+      },
+      "profile": "GPT-ICL",
+      "commands": [
+        "python scripts/01_gpt_zero_shot.py --model gpt-4o-mini --task emotion --shots 1 --example_seed 42"
+      ]
+    },
+    {
+      "id": "gpt-4o-mini_one_shot_polarity",
+      "model_alias": "gpt-4o-mini",
+      "model_id": "gpt-4o-mini-2024-07-18",
+      "revision": null,
+      "task": "polarity",
+      "regime": "one_shot",
+      "parser": "label-only-v1",
+      "data_manifest": "configs/gemma4_controlled_data.sha256",
+      "train_rows": 1455,
+      "validation_rows": 313,
+      "test_rows": 309,
+      "configuration_evidence": "exported source and launch scripts; configuration does not certify a completed experiment",
+      "example_seed": 42,
+      "example_train_index": 1309,
+      "generation": {
+        "temperature": 0.0,
+        "max_tokens": 20,
+        "api_sampling_seed": null
+      },
+      "profile": "GPT-ICL",
+      "commands": [
+        "python scripts/01_gpt_zero_shot.py --model gpt-4o-mini --task polarity --shots 1 --example_seed 42"
+      ]
+    },
+    {
+      "id": "gpt-4o-mini_fine_tuning_emotion",
+      "model_alias": "gpt-4o-mini",
+      "model_id": "gpt-4o-mini-2024-07-18",
+      "revision": null,
+      "task": "emotion",
+      "regime": "fine_tuning",
+      "parser": "label-only-v1",
+      "data_manifest": "configs/gemma4_controlled_data.sha256",
+      "train_rows": 1455,
+      "validation_rows": 313,
+      "test_rows": 309,
+      "configuration_evidence": "exported source and launch scripts; configuration does not certify a completed experiment",
+      "example_seed": null,
+      "example_train_index": null,
+      "generation": {
+        "temperature": 0.0,
+        "max_tokens": 20,
+        "api_sampling_seed": null
+      },
+      "training": {
+        "seed": 42,
+        "epochs": 3,
+        "effective_batch_size": 8,
+        "batch_size": 8,
+        "learning_rate_multiplier": 2.0
+      },
+      "profile": "GPT-SFT",
+      "commands": [
+        "python scripts/02_gpt_fine_tuning.py --mode create_job --base_model gpt-4o-mini --task emotion --n_epochs 3 --batch_size 8 --learning_rate_multiplier 2.0 --seed 42",
+        "python scripts/02_gpt_fine_tuning.py --mode evaluate --base_model gpt-4o-mini --task emotion --ft_model_id \"$FT_MODEL_ID\""
+      ],
+      "prerequisites": [
+        "OPENAI_API_KEY set externally",
+        "For evaluation: wait for successful training and set FT_MODEL_ID to its returned model ID"
+      ]
+    },
+    {
+      "id": "gpt-4o-mini_fine_tuning_polarity",
+      "model_alias": "gpt-4o-mini",
+      "model_id": "gpt-4o-mini-2024-07-18",
+      "revision": null,
+      "task": "polarity",
+      "regime": "fine_tuning",
+      "parser": "label-only-v1",
+      "data_manifest": "configs/gemma4_controlled_data.sha256",
+      "train_rows": 1455,
+      "validation_rows": 313,
+      "test_rows": 309,
+      "configuration_evidence": "exported source and launch scripts; configuration does not certify a completed experiment",
+      "example_seed": null,
+      "example_train_index": null,
+      "generation": {
+        "temperature": 0.0,
+        "max_tokens": 20,
+        "api_sampling_seed": null
+      },
+      "training": {
+        "seed": 42,
+        "epochs": 3,
+        "effective_batch_size": 8,
+        "batch_size": 8,
+        "learning_rate_multiplier": 2.0
+      },
+      "profile": "GPT-SFT",
+      "commands": [
+        "python scripts/02_gpt_fine_tuning.py --mode create_job --base_model gpt-4o-mini --task polarity --n_epochs 3 --batch_size 8 --learning_rate_multiplier 2.0 --seed 42",
+        "python scripts/02_gpt_fine_tuning.py --mode evaluate --base_model gpt-4o-mini --task polarity --ft_model_id \"$FT_MODEL_ID\""
+      ],
+      "prerequisites": [
+        "OPENAI_API_KEY set externally",
+        "For evaluation: wait for successful training and set FT_MODEL_ID to its returned model ID"
+      ]
+    },
+    {
+      "id": "gemma4_zero_shot_emotion",
+      "model_alias": "gemma4",
+      "model_id": "google/gemma-4-12B-it",
+      "revision": "707f0a3b8a3c7ad586ed01e27eafbad8a27dd0f7",
+      "task": "emotion",
+      "regime": "zero_shot",
+      "parser": "label-only-v1",
+      "data_manifest": "configs/gemma4_controlled_data.sha256",
+      "train_rows": 1455,
+      "validation_rows": 313,
+      "test_rows": 309,
+      "configuration_evidence": "exported source and launch scripts; configuration does not certify a completed experiment",
+      "example_seed": null,
+      "example_train_index": null,
+      "generation": {
+        "max_new_tokens": 20,
+        "do_sample": false
+      },
+      "profile": "OPEN-ICL",
+      "commands": [
+        "python scripts/03_open_models_zero_shot.py --model_family gemma4 --task emotion --shots 0 --example_seed 42 --quantization none"
+      ]
+    },
+    {
+      "id": "gemma4_zero_shot_polarity",
+      "model_alias": "gemma4",
+      "model_id": "google/gemma-4-12B-it",
+      "revision": "707f0a3b8a3c7ad586ed01e27eafbad8a27dd0f7",
+      "task": "polarity",
+      "regime": "zero_shot",
+      "parser": "label-only-v1",
+      "data_manifest": "configs/gemma4_controlled_data.sha256",
+      "train_rows": 1455,
+      "validation_rows": 313,
+      "test_rows": 309,
+      "configuration_evidence": "exported source and launch scripts; configuration does not certify a completed experiment",
+      "example_seed": null,
+      "example_train_index": null,
+      "generation": {
+        "max_new_tokens": 20,
+        "do_sample": false
+      },
+      "profile": "OPEN-ICL",
+      "commands": [
+        "python scripts/03_open_models_zero_shot.py --model_family gemma4 --task polarity --shots 0 --example_seed 42 --quantization none"
+      ]
+    },
+    {
+      "id": "gemma4_one_shot_emotion",
+      "model_alias": "gemma4",
+      "model_id": "google/gemma-4-12B-it",
+      "revision": "707f0a3b8a3c7ad586ed01e27eafbad8a27dd0f7",
+      "task": "emotion",
+      "regime": "one_shot",
+      "parser": "label-only-v1",
+      "data_manifest": "configs/gemma4_controlled_data.sha256",
+      "train_rows": 1455,
+      "validation_rows": 313,
+      "test_rows": 309,
+      "configuration_evidence": "exported source and launch scripts; configuration does not certify a completed experiment",
+      "example_seed": 42,
+      "example_train_index": 1309,
+      "generation": {
+        "max_new_tokens": 20,
+        "do_sample": false
+      },
+      "profile": "OPEN-ICL",
+      "commands": [
+        "python scripts/03_open_models_zero_shot.py --model_family gemma4 --task emotion --shots 1 --example_seed 42 --quantization none"
+      ]
+    },
+    {
+      "id": "gemma4_one_shot_polarity",
+      "model_alias": "gemma4",
+      "model_id": "google/gemma-4-12B-it",
+      "revision": "707f0a3b8a3c7ad586ed01e27eafbad8a27dd0f7",
+      "task": "polarity",
+      "regime": "one_shot",
+      "parser": "label-only-v1",
+      "data_manifest": "configs/gemma4_controlled_data.sha256",
+      "train_rows": 1455,
+      "validation_rows": 313,
+      "test_rows": 309,
+      "configuration_evidence": "exported source and launch scripts; configuration does not certify a completed experiment",
+      "example_seed": 42,
+      "example_train_index": 1309,
+      "generation": {
+        "max_new_tokens": 20,
+        "do_sample": false
+      },
+      "profile": "OPEN-ICL",
+      "commands": [
+        "python scripts/03_open_models_zero_shot.py --model_family gemma4 --task polarity --shots 1 --example_seed 42 --quantization none"
+      ]
+    },
+    {
+      "id": "gemma4_fine_tuning_emotion",
+      "model_alias": "gemma4",
+      "model_id": "google/gemma-4-12B-it",
+      "revision": "707f0a3b8a3c7ad586ed01e27eafbad8a27dd0f7",
+      "task": "emotion",
+      "regime": "fine_tuning",
+      "parser": "label-only-v1",
+      "data_manifest": "configs/gemma4_controlled_data.sha256",
+      "train_rows": 1455,
+      "validation_rows": 313,
+      "test_rows": 309,
+      "configuration_evidence": "exported source and launch scripts; configuration does not certify a completed experiment",
+      "example_seed": null,
+      "example_train_index": null,
+      "generation": {
+        "max_new_tokens": 20,
+        "do_sample": false
+      },
+      "training": {
+        "seed": 42,
+        "epochs": 3,
+        "effective_batch_size": 8,
+        "learning_rate": 0.0002,
+        "microbatch": 4,
+        "gradient_accumulation_steps": 2,
+        "lora_r": 16,
+        "lora_alpha": 32,
+        "lora_dropout": 0.05,
+        "max_length": 512,
+        "packing": false,
+        "checkpoint_selection": "final epoch"
+      },
+      "profile": "OPEN-SFT",
+      "commands": [
+        "python scripts/04_open_models_fine_tuning.py --mode train_and_eval --model_family gemma4 --task emotion --n_epochs 3 --batch_size 4 --lr 2e-4 --lora_r 16 --lora_alpha 32 --quantization 4bit --seed 42 --require_single_gpu --expected_optimizer_steps 546"
+      ]
+    },
+    {
+      "id": "gemma4_fine_tuning_polarity",
+      "model_alias": "gemma4",
+      "model_id": "google/gemma-4-12B-it",
+      "revision": "707f0a3b8a3c7ad586ed01e27eafbad8a27dd0f7",
+      "task": "polarity",
+      "regime": "fine_tuning",
+      "parser": "label-only-v1",
+      "data_manifest": "configs/gemma4_controlled_data.sha256",
+      "train_rows": 1455,
+      "validation_rows": 313,
+      "test_rows": 309,
+      "configuration_evidence": "exported source and launch scripts; configuration does not certify a completed experiment",
+      "example_seed": null,
+      "example_train_index": null,
+      "generation": {
+        "max_new_tokens": 20,
+        "do_sample": false
+      },
+      "training": {
+        "seed": 42,
+        "epochs": 3,
+        "effective_batch_size": 8,
+        "learning_rate": 0.0002,
+        "microbatch": 4,
+        "gradient_accumulation_steps": 2,
+        "lora_r": 16,
+        "lora_alpha": 32,
+        "lora_dropout": 0.05,
+        "max_length": 512,
+        "packing": false,
+        "checkpoint_selection": "final epoch"
+      },
+      "profile": "OPEN-SFT",
+      "commands": [
+        "python scripts/04_open_models_fine_tuning.py --mode train_and_eval --model_family gemma4 --task polarity --n_epochs 3 --batch_size 4 --lr 2e-4 --lora_r 16 --lora_alpha 32 --quantization 4bit --seed 42 --require_single_gpu --expected_optimizer_steps 546"
+      ]
+    },
+    {
+      "id": "llama3_zero_shot_emotion",
+      "model_alias": "llama3",
+      "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+      "revision": null,
+      "task": "emotion",
+      "regime": "zero_shot",
+      "parser": "label-only-v1",
+      "data_manifest": "configs/gemma4_controlled_data.sha256",
+      "train_rows": 1455,
+      "validation_rows": 313,
+      "test_rows": 309,
+      "configuration_evidence": "exported source and launch scripts; configuration does not certify a completed experiment",
+      "example_seed": null,
+      "example_train_index": null,
+      "generation": {
+        "max_new_tokens": 20,
+        "do_sample": false
+      },
+      "profile": "OPEN-ICL",
+      "commands": [
+        "python scripts/03_open_models_zero_shot.py --model_family llama3 --task emotion --shots 0 --example_seed 42 --quantization none"
+      ]
+    },
+    {
+      "id": "llama3_zero_shot_polarity",
+      "model_alias": "llama3",
+      "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+      "revision": null,
+      "task": "polarity",
+      "regime": "zero_shot",
+      "parser": "label-only-v1",
+      "data_manifest": "configs/gemma4_controlled_data.sha256",
+      "train_rows": 1455,
+      "validation_rows": 313,
+      "test_rows": 309,
+      "configuration_evidence": "exported source and launch scripts; configuration does not certify a completed experiment",
+      "example_seed": null,
+      "example_train_index": null,
+      "generation": {
+        "max_new_tokens": 20,
+        "do_sample": false
+      },
+      "profile": "OPEN-ICL",
+      "commands": [
+        "python scripts/03_open_models_zero_shot.py --model_family llama3 --task polarity --shots 0 --example_seed 42 --quantization none"
+      ]
+    },
+    {
+      "id": "llama3_one_shot_emotion",
+      "model_alias": "llama3",
+      "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+      "revision": null,
+      "task": "emotion",
+      "regime": "one_shot",
+      "parser": "label-only-v1",
+      "data_manifest": "configs/gemma4_controlled_data.sha256",
+      "train_rows": 1455,
+      "validation_rows": 313,
+      "test_rows": 309,
+      "configuration_evidence": "exported source and launch scripts; configuration does not certify a completed experiment",
+      "example_seed": 42,
+      "example_train_index": 1309,
+      "generation": {
+        "max_new_tokens": 20,
+        "do_sample": false
+      },
+      "profile": "OPEN-ICL",
+      "commands": [
+        "python scripts/03_open_models_zero_shot.py --model_family llama3 --task emotion --shots 1 --example_seed 42 --quantization none"
+      ]
+    },
+    {
+      "id": "llama3_one_shot_polarity",
+      "model_alias": "llama3",
+      "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+      "revision": null,
+      "task": "polarity",
+      "regime": "one_shot",
+      "parser": "label-only-v1",
+      "data_manifest": "configs/gemma4_controlled_data.sha256",
+      "train_rows": 1455,
+      "validation_rows": 313,
+      "test_rows": 309,
+      "configuration_evidence": "exported source and launch scripts; configuration does not certify a completed experiment",
+      "example_seed": 42,
+      "example_train_index": 1309,
+      "generation": {
+        "max_new_tokens": 20,
+        "do_sample": false
+      },
+      "profile": "OPEN-ICL",
+      "commands": [
+        "python scripts/03_open_models_zero_shot.py --model_family llama3 --task polarity --shots 1 --example_seed 42 --quantization none"
+      ]
+    },
+    {
+      "id": "llama3_fine_tuning_emotion",
+      "model_alias": "llama3",
+      "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+      "revision": null,
+      "task": "emotion",
+      "regime": "fine_tuning",
+      "parser": "label-only-v1",
+      "data_manifest": "configs/gemma4_controlled_data.sha256",
+      "train_rows": 1455,
+      "validation_rows": 313,
+      "test_rows": 309,
+      "configuration_evidence": "exported source and launch scripts; configuration does not certify a completed experiment",
+      "example_seed": null,
+      "example_train_index": null,
+      "generation": {
+        "max_new_tokens": 20,
+        "do_sample": false
+      },
+      "training": {
+        "seed": 42,
+        "epochs": 3,
+        "effective_batch_size": 8,
+        "learning_rate": 0.0002,
+        "microbatch": 4,
+        "gradient_accumulation_steps": 2,
+        "lora_r": 16,
+        "lora_alpha": 32,
+        "lora_dropout": 0.05,
+        "max_length": 512,
+        "packing": false,
+        "checkpoint_selection": "final epoch"
+      },
+      "profile": "OPEN-SFT",
+      "commands": [
+        "python scripts/04_open_models_fine_tuning.py --mode train_and_eval --model_family llama3 --task emotion --n_epochs 3 --batch_size 4 --lr 2e-4 --lora_r 16 --lora_alpha 32 --quantization 4bit --seed 42"
+      ]
+    },
+    {
+      "id": "llama3_fine_tuning_polarity",
+      "model_alias": "llama3",
+      "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+      "revision": null,
+      "task": "polarity",
+      "regime": "fine_tuning",
+      "parser": "label-only-v1",
+      "data_manifest": "configs/gemma4_controlled_data.sha256",
+      "train_rows": 1455,
+      "validation_rows": 313,
+      "test_rows": 309,
+      "configuration_evidence": "exported source and launch scripts; configuration does not certify a completed experiment",
+      "example_seed": null,
+      "example_train_index": null,
+      "generation": {
+        "max_new_tokens": 20,
+        "do_sample": false
+      },
+      "training": {
+        "seed": 42,
+        "epochs": 3,
+        "effective_batch_size": 8,
+        "learning_rate": 0.0002,
+        "microbatch": 4,
+        "gradient_accumulation_steps": 2,
+        "lora_r": 16,
+        "lora_alpha": 32,
+        "lora_dropout": 0.05,
+        "max_length": 512,
+        "packing": false,
+        "checkpoint_selection": "final epoch"
+      },
+      "profile": "OPEN-SFT",
+      "commands": [
+        "python scripts/04_open_models_fine_tuning.py --mode train_and_eval --model_family llama3 --task polarity --n_epochs 3 --batch_size 4 --lr 2e-4 --lora_r 16 --lora_alpha 32 --quantization 4bit --seed 42"
+      ]
+    },
+    {
+      "id": "qwen_zero_shot_emotion",
+      "model_alias": "qwen",
+      "model_id": "Qwen/Qwen3-8B",
+      "revision": null,
+      "task": "emotion",
+      "regime": "zero_shot",
+      "parser": "label-only-v1",
+      "data_manifest": "configs/gemma4_controlled_data.sha256",
+      "train_rows": 1455,
+      "validation_rows": 313,
+      "test_rows": 309,
+      "configuration_evidence": "exported source and launch scripts; configuration does not certify a completed experiment",
+      "example_seed": null,
+      "example_train_index": null,
+      "generation": {
+        "max_new_tokens": 20,
+        "do_sample": false
+      },
+      "profile": "OPEN-ICL",
+      "commands": [
+        "python scripts/03_open_models_zero_shot.py --model_family qwen --task emotion --shots 0 --example_seed 42 --quantization none"
+      ]
+    },
+    {
+      "id": "qwen_zero_shot_polarity",
+      "model_alias": "qwen",
+      "model_id": "Qwen/Qwen3-8B",
+      "revision": null,
+      "task": "polarity",
+      "regime": "zero_shot",
+      "parser": "label-only-v1",
+      "data_manifest": "configs/gemma4_controlled_data.sha256",
+      "train_rows": 1455,
+      "validation_rows": 313,
+      "test_rows": 309,
+      "configuration_evidence": "exported source and launch scripts; configuration does not certify a completed experiment",
+      "example_seed": null,
+      "example_train_index": null,
+      "generation": {
+        "max_new_tokens": 20,
+        "do_sample": false
+      },
+      "profile": "OPEN-ICL",
+      "commands": [
+        "python scripts/03_open_models_zero_shot.py --model_family qwen --task polarity --shots 0 --example_seed 42 --quantization none"
+      ]
+    },
+    {
+      "id": "qwen_one_shot_emotion",
+      "model_alias": "qwen",
+      "model_id": "Qwen/Qwen3-8B",
+      "revision": null,
+      "task": "emotion",
+      "regime": "one_shot",
+      "parser": "label-only-v1",
+      "data_manifest": "configs/gemma4_controlled_data.sha256",
+      "train_rows": 1455,
+      "validation_rows": 313,
+      "test_rows": 309,
+      "configuration_evidence": "exported source and launch scripts; configuration does not certify a completed experiment",
+      "example_seed": 42,
+      "example_train_index": 1309,
+      "generation": {
+        "max_new_tokens": 20,
+        "do_sample": false
+      },
+      "profile": "OPEN-ICL",
+      "commands": [
+        "python scripts/03_open_models_zero_shot.py --model_family qwen --task emotion --shots 1 --example_seed 42 --quantization none"
+      ]
+    },
+    {
+      "id": "qwen_one_shot_polarity",
+      "model_alias": "qwen",
+      "model_id": "Qwen/Qwen3-8B",
+      "revision": null,
+      "task": "polarity",
+      "regime": "one_shot",
+      "parser": "label-only-v1",
+      "data_manifest": "configs/gemma4_controlled_data.sha256",
+      "train_rows": 1455,
+      "validation_rows": 313,
+      "test_rows": 309,
+      "configuration_evidence": "exported source and launch scripts; configuration does not certify a completed experiment",
+      "example_seed": 42,
+      "example_train_index": 1309,
+      "generation": {
+        "max_new_tokens": 20,
+        "do_sample": false
+      },
+      "profile": "OPEN-ICL",
+      "commands": [
+        "python scripts/03_open_models_zero_shot.py --model_family qwen --task polarity --shots 1 --example_seed 42 --quantization none"
+      ]
+    },
+    {
+      "id": "qwen_fine_tuning_emotion",
+      "model_alias": "qwen",
+      "model_id": "Qwen/Qwen3-8B",
+      "revision": null,
+      "task": "emotion",
+      "regime": "fine_tuning",
+      "parser": "label-only-v1",
+      "data_manifest": "configs/gemma4_controlled_data.sha256",
+      "train_rows": 1455,
+      "validation_rows": 313,
+      "test_rows": 309,
+      "configuration_evidence": "exported source and launch scripts; configuration does not certify a completed experiment",
+      "example_seed": null,
+      "example_train_index": null,
+      "generation": {
+        "max_new_tokens": 20,
+        "do_sample": false
+      },
+      "training": {
+        "seed": 42,
+        "epochs": 3,
+        "effective_batch_size": 8,
+        "learning_rate": 0.0002,
+        "microbatch": 4,
+        "gradient_accumulation_steps": 2,
+        "lora_r": 16,
+        "lora_alpha": 32,
+        "lora_dropout": 0.05,
+        "max_length": 512,
+        "packing": false,
+        "checkpoint_selection": "final epoch"
+      },
+      "profile": "OPEN-SFT",
+      "commands": [
+        "python scripts/04_open_models_fine_tuning.py --mode train_and_eval --model_family qwen --task emotion --n_epochs 3 --batch_size 4 --lr 2e-4 --lora_r 16 --lora_alpha 32 --quantization 4bit --seed 42"
+      ]
+    },
+    {
+      "id": "qwen_fine_tuning_polarity",
+      "model_alias": "qwen",
+      "model_id": "Qwen/Qwen3-8B",
+      "revision": null,
+      "task": "polarity",
+      "regime": "fine_tuning",
+      "parser": "label-only-v1",
+      "data_manifest": "configs/gemma4_controlled_data.sha256",
+      "train_rows": 1455,
+      "validation_rows": 313,
+      "test_rows": 309,
+      "configuration_evidence": "exported source and launch scripts; configuration does not certify a completed experiment",
+      "example_seed": null,
+      "example_train_index": null,
+      "generation": {
+        "max_new_tokens": 20,
+        "do_sample": false
+      },
+      "training": {
+        "seed": 42,
+        "epochs": 3,
+        "effective_batch_size": 8,
+        "learning_rate": 0.0002,
+        "microbatch": 4,
+        "gradient_accumulation_steps": 2,
+        "lora_r": 16,
+        "lora_alpha": 32,
+        "lora_dropout": 0.05,
+        "max_length": 512,
+        "packing": false,
+        "checkpoint_selection": "final epoch"
+      },
+      "profile": "OPEN-SFT",
+      "commands": [
+        "python scripts/04_open_models_fine_tuning.py --mode train_and_eval --model_family qwen --task polarity --n_epochs 3 --batch_size 4 --lr 2e-4 --lora_r 16 --lora_alpha 32 --quantization 4bit --seed 42"
+      ]
+    },
+    {
+      "id": "mistral_zero_shot_emotion",
+      "model_alias": "mistral",
+      "model_id": "mistralai/Mistral-7B-Instruct-v0.3",
+      "revision": null,
+      "task": "emotion",
+      "regime": "zero_shot",
+      "parser": "label-only-v1",
+      "data_manifest": "configs/gemma4_controlled_data.sha256",
+      "train_rows": 1455,
+      "validation_rows": 313,
+      "test_rows": 309,
+      "configuration_evidence": "exported source and launch scripts; configuration does not certify a completed experiment",
+      "example_seed": null,
+      "example_train_index": null,
+      "generation": {
+        "max_new_tokens": 20,
+        "do_sample": false
+      },
+      "profile": "OPEN-ICL",
+      "commands": [
+        "python scripts/03_open_models_zero_shot.py --model_family mistral --task emotion --shots 0 --example_seed 42 --quantization none"
+      ]
+    },
+    {
+      "id": "mistral_zero_shot_polarity",
+      "model_alias": "mistral",
+      "model_id": "mistralai/Mistral-7B-Instruct-v0.3",
+      "revision": null,
+      "task": "polarity",
+      "regime": "zero_shot",
+      "parser": "label-only-v1",
+      "data_manifest": "configs/gemma4_controlled_data.sha256",
+      "train_rows": 1455,
+      "validation_rows": 313,
+      "test_rows": 309,
+      "configuration_evidence": "exported source and launch scripts; configuration does not certify a completed experiment",
+      "example_seed": null,
+      "example_train_index": null,
+      "generation": {
+        "max_new_tokens": 20,
+        "do_sample": false
+      },
+      "profile": "OPEN-ICL",
+      "commands": [
+        "python scripts/03_open_models_zero_shot.py --model_family mistral --task polarity --shots 0 --example_seed 42 --quantization none"
+      ]
+    },
+    {
+      "id": "mistral_one_shot_emotion",
+      "model_alias": "mistral",
+      "model_id": "mistralai/Mistral-7B-Instruct-v0.3",
+      "revision": null,
+      "task": "emotion",
+      "regime": "one_shot",
+      "parser": "label-only-v1",
+      "data_manifest": "configs/gemma4_controlled_data.sha256",
+      "train_rows": 1455,
+      "validation_rows": 313,
+      "test_rows": 309,
+      "configuration_evidence": "exported source and launch scripts; configuration does not certify a completed experiment",
+      "example_seed": 42,
+      "example_train_index": 1309,
+      "generation": {
+        "max_new_tokens": 20,
+        "do_sample": false
+      },
+      "profile": "OPEN-ICL",
+      "commands": [
+        "python scripts/03_open_models_zero_shot.py --model_family mistral --task emotion --shots 1 --example_seed 42 --quantization none"
+      ]
+    },
+    {
+      "id": "mistral_one_shot_polarity",
+      "model_alias": "mistral",
+      "model_id": "mistralai/Mistral-7B-Instruct-v0.3",
+      "revision": null,
+      "task": "polarity",
+      "regime": "one_shot",
+      "parser": "label-only-v1",
+      "data_manifest": "configs/gemma4_controlled_data.sha256",
+      "train_rows": 1455,
+      "validation_rows": 313,
+      "test_rows": 309,
+      "configuration_evidence": "exported source and launch scripts; configuration does not certify a completed experiment",
+      "example_seed": 42,
+      "example_train_index": 1309,
+      "generation": {
+        "max_new_tokens": 20,
+        "do_sample": false
+      },
+      "profile": "OPEN-ICL",
+      "commands": [
+        "python scripts/03_open_models_zero_shot.py --model_family mistral --task polarity --shots 1 --example_seed 42 --quantization none"
+      ]
+    },
+    {
+      "id": "mistral_fine_tuning_emotion",
+      "model_alias": "mistral",
+      "model_id": "mistralai/Mistral-7B-Instruct-v0.3",
+      "revision": null,
+      "task": "emotion",
+      "regime": "fine_tuning",
+      "parser": "label-only-v1",
+      "data_manifest": "configs/gemma4_controlled_data.sha256",
+      "train_rows": 1455,
+      "validation_rows": 313,
+      "test_rows": 309,
+      "configuration_evidence": "exported source and launch scripts; configuration does not certify a completed experiment",
+      "example_seed": null,
+      "example_train_index": null,
+      "generation": {
+        "max_new_tokens": 20,
+        "do_sample": false
+      },
+      "training": {
+        "seed": 42,
+        "epochs": 3,
+        "effective_batch_size": 8,
+        "learning_rate": 0.0002,
+        "microbatch": 4,
+        "gradient_accumulation_steps": 2,
+        "lora_r": 16,
+        "lora_alpha": 32,
+        "lora_dropout": 0.05,
+        "max_length": 512,
+        "packing": false,
+        "checkpoint_selection": "final epoch"
+      },
+      "profile": "OPEN-SFT",
+      "commands": [
+        "python scripts/04_open_models_fine_tuning.py --mode train_and_eval --model_family mistral --task emotion --n_epochs 3 --batch_size 4 --lr 2e-4 --lora_r 16 --lora_alpha 32 --quantization 4bit --seed 42"
+      ]
+    },
+    {
+      "id": "mistral_fine_tuning_polarity",
+      "model_alias": "mistral",
+      "model_id": "mistralai/Mistral-7B-Instruct-v0.3",
+      "revision": null,
+      "task": "polarity",
+      "regime": "fine_tuning",
+      "parser": "label-only-v1",
+      "data_manifest": "configs/gemma4_controlled_data.sha256",
+      "train_rows": 1455,
+      "validation_rows": 313,
+      "test_rows": 309,
+      "configuration_evidence": "exported source and launch scripts; configuration does not certify a completed experiment",
+      "example_seed": null,
+      "example_train_index": null,
+      "generation": {
+        "max_new_tokens": 20,
+        "do_sample": false
+      },
+      "training": {
+        "seed": 42,
+        "epochs": 3,
+        "effective_batch_size": 8,
+        "learning_rate": 0.0002,
+        "microbatch": 4,
+        "gradient_accumulation_steps": 2,
+        "lora_r": 16,
+        "lora_alpha": 32,
+        "lora_dropout": 0.05,
+        "max_length": 512,
+        "packing": false,
+        "checkpoint_selection": "final epoch"
+      },
+      "profile": "OPEN-SFT",
+      "commands": [
+        "python scripts/04_open_models_fine_tuning.py --mode train_and_eval --model_family mistral --task polarity --n_epochs 3 --batch_size 4 --lr 2e-4 --lora_r 16 --lora_alpha 32 --quantization 4bit --seed 42"
+      ]
+    },
+    {
+      "id": "qwen35_zero_shot_emotion",
+      "model_alias": "qwen35",
+      "model_id": "Qwen/Qwen3.5-9B",
+      "revision": null,
+      "task": "emotion",
+      "regime": "zero_shot",
+      "parser": "label-only-v1",
+      "data_manifest": "configs/gemma4_controlled_data.sha256",
+      "train_rows": 1455,
+      "validation_rows": 313,
+      "test_rows": 309,
+      "configuration_evidence": "exported source and launch scripts; configuration does not certify a completed experiment",
+      "example_seed": null,
+      "example_train_index": null,
+      "generation": {
+        "max_new_tokens": 20,
+        "do_sample": false
+      },
+      "profile": "OPEN-ICL",
+      "commands": [
+        "python scripts/03_open_models_zero_shot.py --model_family qwen35 --task emotion --shots 0 --example_seed 42 --quantization none"
+      ]
+    },
+    {
+      "id": "qwen35_zero_shot_polarity",
+      "model_alias": "qwen35",
+      "model_id": "Qwen/Qwen3.5-9B",
+      "revision": null,
+      "task": "polarity",
+      "regime": "zero_shot",
+      "parser": "label-only-v1",
+      "data_manifest": "configs/gemma4_controlled_data.sha256",
+      "train_rows": 1455,
+      "validation_rows": 313,
+      "test_rows": 309,
+      "configuration_evidence": "exported source and launch scripts; configuration does not certify a completed experiment",
+      "example_seed": null,
+      "example_train_index": null,
+      "generation": {
+        "max_new_tokens": 20,
+        "do_sample": false
+      },
+      "profile": "OPEN-ICL",
+      "commands": [
+        "python scripts/03_open_models_zero_shot.py --model_family qwen35 --task polarity --shots 0 --example_seed 42 --quantization none"
+      ]
+    },
+    {
+      "id": "qwen35_one_shot_emotion",
+      "model_alias": "qwen35",
+      "model_id": "Qwen/Qwen3.5-9B",
+      "revision": null,
+      "task": "emotion",
+      "regime": "one_shot",
+      "parser": "label-only-v1",
+      "data_manifest": "configs/gemma4_controlled_data.sha256",
+      "train_rows": 1455,
+      "validation_rows": 313,
+      "test_rows": 309,
+      "configuration_evidence": "exported source and launch scripts; configuration does not certify a completed experiment",
+      "example_seed": 42,
+      "example_train_index": 1309,
+      "generation": {
+        "max_new_tokens": 20,
+        "do_sample": false
+      },
+      "profile": "OPEN-ICL",
+      "commands": [
+        "python scripts/03_open_models_zero_shot.py --model_family qwen35 --task emotion --shots 1 --example_seed 42 --quantization none"
+      ]
+    },
+    {
+      "id": "qwen35_one_shot_polarity",
+      "model_alias": "qwen35",
+      "model_id": "Qwen/Qwen3.5-9B",
+      "revision": null,
+      "task": "polarity",
+      "regime": "one_shot",
+      "parser": "label-only-v1",
+      "data_manifest": "configs/gemma4_controlled_data.sha256",
+      "train_rows": 1455,
+      "validation_rows": 313,
+      "test_rows": 309,
+      "configuration_evidence": "exported source and launch scripts; configuration does not certify a completed experiment",
+      "example_seed": 42,
+      "example_train_index": 1309,
+      "generation": {
+        "max_new_tokens": 20,
+        "do_sample": false
+      },
+      "profile": "OPEN-ICL",
+      "commands": [
+        "python scripts/03_open_models_zero_shot.py --model_family qwen35 --task polarity --shots 1 --example_seed 42 --quantization none"
+      ]
+    },
+    {
+      "id": "qwen35_fine_tuning_emotion",
+      "model_alias": "qwen35",
+      "model_id": "Qwen/Qwen3.5-9B",
+      "revision": null,
+      "task": "emotion",
+      "regime": "fine_tuning",
+      "parser": "label-only-v1",
+      "data_manifest": "configs/gemma4_controlled_data.sha256",
+      "train_rows": 1455,
+      "validation_rows": 313,
+      "test_rows": 309,
+      "configuration_evidence": "exported source and launch scripts; configuration does not certify a completed experiment",
+      "example_seed": null,
+      "example_train_index": null,
+      "generation": {
+        "max_new_tokens": 20,
+        "do_sample": false
+      },
+      "training": {
+        "seed": 42,
+        "epochs": 3,
+        "effective_batch_size": 8,
+        "learning_rate": 0.0002,
+        "microbatch": 1,
+        "gradient_accumulation_steps": 8,
+        "lora_r": 16,
+        "lora_alpha": 32,
+        "lora_dropout": 0.05,
+        "max_length": 512,
+        "packing": false,
+        "checkpoint_selection": "final epoch"
+      },
+      "profile": "OPEN-SFT",
+      "commands": [
+        "python scripts/04_open_models_fine_tuning.py --mode train_and_eval --model_family qwen35 --task emotion --n_epochs 3 --batch_size 4 --lr 2e-4 --lora_r 16 --lora_alpha 32 --quantization 4bit --seed 42"
+      ]
+    },
+    {
+      "id": "qwen35_fine_tuning_polarity",
+      "model_alias": "qwen35",
+      "model_id": "Qwen/Qwen3.5-9B",
+      "revision": null,
+      "task": "polarity",
+      "regime": "fine_tuning",
+      "parser": "label-only-v1",
+      "data_manifest": "configs/gemma4_controlled_data.sha256",
+      "train_rows": 1455,
+      "validation_rows": 313,
+      "test_rows": 309,
+      "configuration_evidence": "exported source and launch scripts; configuration does not certify a completed experiment",
+      "example_seed": null,
+      "example_train_index": null,
+      "generation": {
+        "max_new_tokens": 20,
+        "do_sample": false
+      },
+      "training": {
+        "seed": 42,
+        "epochs": 3,
+        "effective_batch_size": 8,
+        "learning_rate": 0.0002,
+        "microbatch": 1,
+        "gradient_accumulation_steps": 8,
+        "lora_r": 16,
+        "lora_alpha": 32,
+        "lora_dropout": 0.05,
+        "max_length": 512,
+        "packing": false,
+        "checkpoint_selection": "final epoch"
+      },
+      "profile": "OPEN-SFT",
+      "commands": [
+        "python scripts/04_open_models_fine_tuning.py --mode train_and_eval --model_family qwen35 --task polarity --n_epochs 3 --batch_size 4 --lr 2e-4 --lora_r 16 --lora_alpha 32 --quantization 4bit --seed 42"
+      ]
+    },
+    {
+      "id": "ministral3_zero_shot_emotion",
+      "model_alias": "ministral3",
+      "model_id": "mistralai/Ministral-3-8B-Instruct-2512-BF16",
+      "revision": null,
+      "task": "emotion",
+      "regime": "zero_shot",
+      "parser": "label-only-v1",
+      "data_manifest": "configs/gemma4_controlled_data.sha256",
+      "train_rows": 1455,
+      "validation_rows": 313,
+      "test_rows": 309,
+      "configuration_evidence": "exported source and launch scripts; configuration does not certify a completed experiment",
+      "example_seed": null,
+      "example_train_index": null,
+      "generation": {
+        "max_new_tokens": 20,
+        "do_sample": false
+      },
+      "profile": "OPEN-ICL",
+      "commands": [
+        "python scripts/03_open_models_zero_shot.py --model_family ministral3 --task emotion --shots 0 --example_seed 42 --quantization none"
+      ]
+    },
+    {
+      "id": "ministral3_zero_shot_polarity",
+      "model_alias": "ministral3",
+      "model_id": "mistralai/Ministral-3-8B-Instruct-2512-BF16",
+      "revision": null,
+      "task": "polarity",
+      "regime": "zero_shot",
+      "parser": "label-only-v1",
+      "data_manifest": "configs/gemma4_controlled_data.sha256",
+      "train_rows": 1455,
+      "validation_rows": 313,
+      "test_rows": 309,
+      "configuration_evidence": "exported source and launch scripts; configuration does not certify a completed experiment",
+      "example_seed": null,
+      "example_train_index": null,
+      "generation": {
+        "max_new_tokens": 20,
+        "do_sample": false
+      },
+      "profile": "OPEN-ICL",
+      "commands": [
+        "python scripts/03_open_models_zero_shot.py --model_family ministral3 --task polarity --shots 0 --example_seed 42 --quantization none"
+      ]
+    },
+    {
+      "id": "ministral3_one_shot_emotion",
+      "model_alias": "ministral3",
+      "model_id": "mistralai/Ministral-3-8B-Instruct-2512-BF16",
+      "revision": null,
+      "task": "emotion",
+      "regime": "one_shot",
+      "parser": "label-only-v1",
+      "data_manifest": "configs/gemma4_controlled_data.sha256",
+      "train_rows": 1455,
+      "validation_rows": 313,
+      "test_rows": 309,
+      "configuration_evidence": "exported source and launch scripts; configuration does not certify a completed experiment",
+      "example_seed": 42,
+      "example_train_index": 1309,
+      "generation": {
+        "max_new_tokens": 20,
+        "do_sample": false
+      },
+      "profile": "OPEN-ICL",
+      "commands": [
+        "python scripts/03_open_models_zero_shot.py --model_family ministral3 --task emotion --shots 1 --example_seed 42 --quantization none"
+      ]
+    },
+    {
+      "id": "ministral3_one_shot_polarity",
+      "model_alias": "ministral3",
+      "model_id": "mistralai/Ministral-3-8B-Instruct-2512-BF16",
+      "revision": null,
+      "task": "polarity",
+      "regime": "one_shot",
+      "parser": "label-only-v1",
+      "data_manifest": "configs/gemma4_controlled_data.sha256",
+      "train_rows": 1455,
+      "validation_rows": 313,
+      "test_rows": 309,
+      "configuration_evidence": "exported source and launch scripts; configuration does not certify a completed experiment",
+      "example_seed": 42,
+      "example_train_index": 1309,
+      "generation": {
+        "max_new_tokens": 20,
+        "do_sample": false
+      },
+      "profile": "OPEN-ICL",
+      "commands": [
+        "python scripts/03_open_models_zero_shot.py --model_family ministral3 --task polarity --shots 1 --example_seed 42 --quantization none"
+      ]
+    },
+    {
+      "id": "ministral3_fine_tuning_emotion",
+      "model_alias": "ministral3",
+      "model_id": "mistralai/Ministral-3-8B-Instruct-2512-BF16",
+      "revision": null,
+      "task": "emotion",
+      "regime": "fine_tuning",
+      "parser": "label-only-v1",
+      "data_manifest": "configs/gemma4_controlled_data.sha256",
+      "train_rows": 1455,
+      "validation_rows": 313,
+      "test_rows": 309,
+      "configuration_evidence": "exported source and launch scripts; configuration does not certify a completed experiment",
+      "example_seed": null,
+      "example_train_index": null,
+      "generation": {
+        "max_new_tokens": 20,
+        "do_sample": false
+      },
+      "training": {
+        "seed": 42,
+        "epochs": 3,
+        "effective_batch_size": 8,
+        "learning_rate": 0.0002,
+        "microbatch": 1,
+        "gradient_accumulation_steps": 8,
+        "lora_r": 16,
+        "lora_alpha": 32,
+        "lora_dropout": 0.05,
+        "max_length": 512,
+        "packing": false,
+        "checkpoint_selection": "final epoch"
+      },
+      "profile": "OPEN-SFT",
+      "commands": [
+        "python scripts/04_open_models_fine_tuning.py --mode train_and_eval --model_family ministral3 --task emotion --n_epochs 3 --batch_size 4 --lr 2e-4 --lora_r 16 --lora_alpha 32 --quantization 4bit --seed 42"
+      ]
+    },
+    {
+      "id": "ministral3_fine_tuning_polarity",
+      "model_alias": "ministral3",
+      "model_id": "mistralai/Ministral-3-8B-Instruct-2512-BF16",
+      "revision": null,
+      "task": "polarity",
+      "regime": "fine_tuning",
+      "parser": "label-only-v1",
+      "data_manifest": "configs/gemma4_controlled_data.sha256",
+      "train_rows": 1455,
+      "validation_rows": 313,
+      "test_rows": 309,
+      "configuration_evidence": "exported source and launch scripts; configuration does not certify a completed experiment",
+      "example_seed": null,
+      "example_train_index": null,
+      "generation": {
+        "max_new_tokens": 20,
+        "do_sample": false
+      },
+      "training": {
+        "seed": 42,
+        "epochs": 3,
+        "effective_batch_size": 8,
+        "learning_rate": 0.0002,
+        "microbatch": 1,
+        "gradient_accumulation_steps": 8,
+        "lora_r": 16,
+        "lora_alpha": 32,
+        "lora_dropout": 0.05,
+        "max_length": 512,
+        "packing": false,
+        "checkpoint_selection": "final epoch"
+      },
+      "profile": "OPEN-SFT",
+      "commands": [
+        "python scripts/04_open_models_fine_tuning.py --mode train_and_eval --model_family ministral3 --task polarity --n_epochs 3 --batch_size 4 --lr 2e-4 --lora_r 16 --lora_alpha 32 --quantization 4bit --seed 42"
+      ]
+    },
+    {
+      "id": "gemma4moe_zero_shot_emotion",
+      "model_alias": "gemma4moe",
+      "model_id": "google/gemma-4-26B-A4B-it",
+      "revision": null,
+      "task": "emotion",
+      "regime": "zero_shot",
+      "parser": "label-only-v1",
+      "data_manifest": "configs/gemma4_controlled_data.sha256",
+      "train_rows": 1455,
+      "validation_rows": 313,
+      "test_rows": 309,
+      "configuration_evidence": "exported source and launch scripts; configuration does not certify a completed experiment",
+      "example_seed": null,
+      "example_train_index": null,
+      "generation": {
+        "max_new_tokens": 20,
+        "do_sample": false
+      },
+      "profile": "OPEN-ICL",
+      "commands": [
+        "python scripts/03_open_models_zero_shot.py --model_family gemma4moe --task emotion --shots 0 --example_seed 42 --quantization none"
+      ]
+    },
+    {
+      "id": "gemma4moe_zero_shot_polarity",
+      "model_alias": "gemma4moe",
+      "model_id": "google/gemma-4-26B-A4B-it",
+      "revision": null,
+      "task": "polarity",
+      "regime": "zero_shot",
+      "parser": "label-only-v1",
+      "data_manifest": "configs/gemma4_controlled_data.sha256",
+      "train_rows": 1455,
+      "validation_rows": 313,
+      "test_rows": 309,
+      "configuration_evidence": "exported source and launch scripts; configuration does not certify a completed experiment",
+      "example_seed": null,
+      "example_train_index": null,
+      "generation": {
+        "max_new_tokens": 20,
+        "do_sample": false
+      },
+      "profile": "OPEN-ICL",
+      "commands": [
+        "python scripts/03_open_models_zero_shot.py --model_family gemma4moe --task polarity --shots 0 --example_seed 42 --quantization none"
+      ]
+    },
+    {
+      "id": "gemma4moe_one_shot_emotion",
+      "model_alias": "gemma4moe",
+      "model_id": "google/gemma-4-26B-A4B-it",
+      "revision": null,
+      "task": "emotion",
+      "regime": "one_shot",
+      "parser": "label-only-v1",
+      "data_manifest": "configs/gemma4_controlled_data.sha256",
+      "train_rows": 1455,
+      "validation_rows": 313,
+      "test_rows": 309,
+      "configuration_evidence": "exported source and launch scripts; configuration does not certify a completed experiment",
+      "example_seed": 42,
+      "example_train_index": 1309,
+      "generation": {
+        "max_new_tokens": 20,
+        "do_sample": false
+      },
+      "profile": "OPEN-ICL",
+      "commands": [
+        "python scripts/03_open_models_zero_shot.py --model_family gemma4moe --task emotion --shots 1 --example_seed 42 --quantization none"
+      ]
+    },
+    {
+      "id": "gemma4moe_one_shot_polarity",
+      "model_alias": "gemma4moe",
+      "model_id": "google/gemma-4-26B-A4B-it",
+      "revision": null,
+      "task": "polarity",
+      "regime": "one_shot",
+      "parser": "label-only-v1",
+      "data_manifest": "configs/gemma4_controlled_data.sha256",
+      "train_rows": 1455,
+      "validation_rows": 313,
+      "test_rows": 309,
+      "configuration_evidence": "exported source and launch scripts; configuration does not certify a completed experiment",
+      "example_seed": 42,
+      "example_train_index": 1309,
+      "generation": {
+        "max_new_tokens": 20,
+        "do_sample": false
+      },
+      "profile": "OPEN-ICL",
+      "commands": [
+        "python scripts/03_open_models_zero_shot.py --model_family gemma4moe --task polarity --shots 1 --example_seed 42 --quantization none"
+      ]
+    },
+    {
+      "id": "gemma4moe_fine_tuning_emotion",
+      "model_alias": "gemma4moe",
+      "model_id": "google/gemma-4-26B-A4B-it",
+      "revision": null,
+      "task": "emotion",
+      "regime": "fine_tuning",
+      "parser": "label-only-v1",
+      "data_manifest": "configs/gemma4_controlled_data.sha256",
+      "train_rows": 1455,
+      "validation_rows": 313,
+      "test_rows": 309,
+      "configuration_evidence": "exported source and launch scripts; configuration does not certify a completed experiment",
+      "example_seed": null,
+      "example_train_index": null,
+      "generation": {
+        "max_new_tokens": 20,
+        "do_sample": false
+      },
+      "training": {
+        "seed": 42,
+        "epochs": 3,
+        "effective_batch_size": 8,
+        "learning_rate": 0.0002,
+        "microbatch": 1,
+        "gradient_accumulation_steps": 8,
+        "lora_r": 16,
+        "lora_alpha": 32,
+        "lora_dropout": 0.05,
+        "max_length": 512,
+        "packing": false,
+        "checkpoint_selection": "final epoch"
+      },
+      "profile": "OPEN-SFT",
+      "commands": [
+        "python scripts/04_open_models_fine_tuning.py --mode train_and_eval --model_family gemma4moe --task emotion --n_epochs 3 --batch_size 4 --lr 2e-4 --lora_r 16 --lora_alpha 32 --quantization 4bit --seed 42"
+      ]
+    },
+    {
+      "id": "gemma4moe_fine_tuning_polarity",
+      "model_alias": "gemma4moe",
+      "model_id": "google/gemma-4-26B-A4B-it",
+      "revision": null,
+      "task": "polarity",
+      "regime": "fine_tuning",
+      "parser": "label-only-v1",
+      "data_manifest": "configs/gemma4_controlled_data.sha256",
+      "train_rows": 1455,
+      "validation_rows": 313,
+      "test_rows": 309,
+      "configuration_evidence": "exported source and launch scripts; configuration does not certify a completed experiment",
+      "example_seed": null,
+      "example_train_index": null,
+      "generation": {
+        "max_new_tokens": 20,
+        "do_sample": false
+      },
+      "training": {
+        "seed": 42,
+        "epochs": 3,
+        "effective_batch_size": 8,
+        "learning_rate": 0.0002,
+        "microbatch": 1,
+        "gradient_accumulation_steps": 8,
+        "lora_r": 16,
+        "lora_alpha": 32,
+        "lora_dropout": 0.05,
+        "max_length": 512,
+        "packing": false,
+        "checkpoint_selection": "final epoch"
+      },
+      "profile": "OPEN-SFT",
+      "commands": [
+        "python scripts/04_open_models_fine_tuning.py --mode train_and_eval --model_family gemma4moe --task polarity --n_epochs 3 --batch_size 4 --lr 2e-4 --lora_r 16 --lora_alpha 32 --quantization 4bit --seed 42"
+      ]
+    },
+    {
+      "id": "gptoss20b_zero_shot_emotion",
+      "model_alias": "gptoss20b",
+      "model_id": "openai/gpt-oss-20b",
+      "revision": "6cee5e81ee83917806bbde320786a8fb61efebee",
+      "task": "emotion",
+      "regime": "zero_shot",
+      "parser": "label-only-v1",
+      "data_manifest": "configs/gemma4_controlled_data.sha256",
+      "train_rows": 1455,
+      "validation_rows": 313,
+      "test_rows": 309,
+      "configuration_evidence": "exported source and launch scripts; configuration does not certify a completed experiment",
+      "example_seed": null,
+      "example_train_index": null,
+      "generation": {
+        "max_new_tokens": 2048,
+        "do_sample": false,
+        "reasoning_effort": "low"
+      },
+      "profile": "OSS-ICL",
+      "commands": [
+        "python scripts/09_gpt_oss_evaluation.py --data_dir data --data_manifest configs/gemma4_controlled_data.sha256 --run_dir runs/gptoss_prompting"
+      ],
+      "command_scope": "This single invocation evaluates both tasks and both prompting regimes; run once for all four rows."
+    },
+    {
+      "id": "gptoss20b_zero_shot_polarity",
+      "model_alias": "gptoss20b",
+      "model_id": "openai/gpt-oss-20b",
+      "revision": "6cee5e81ee83917806bbde320786a8fb61efebee",
+      "task": "polarity",
+      "regime": "zero_shot",
+      "parser": "label-only-v1",
+      "data_manifest": "configs/gemma4_controlled_data.sha256",
+      "train_rows": 1455,
+      "validation_rows": 313,
+      "test_rows": 309,
+      "configuration_evidence": "exported source and launch scripts; configuration does not certify a completed experiment",
+      "example_seed": null,
+      "example_train_index": null,
+      "generation": {
+        "max_new_tokens": 2048,
+        "do_sample": false,
+        "reasoning_effort": "low"
+      },
+      "profile": "OSS-ICL",
+      "commands": [
+        "python scripts/09_gpt_oss_evaluation.py --data_dir data --data_manifest configs/gemma4_controlled_data.sha256 --run_dir runs/gptoss_prompting"
+      ],
+      "command_scope": "This single invocation evaluates both tasks and both prompting regimes; run once for all four rows."
+    },
+    {
+      "id": "gptoss20b_one_shot_emotion",
+      "model_alias": "gptoss20b",
+      "model_id": "openai/gpt-oss-20b",
+      "revision": "6cee5e81ee83917806bbde320786a8fb61efebee",
+      "task": "emotion",
+      "regime": "one_shot",
+      "parser": "label-only-v1",
+      "data_manifest": "configs/gemma4_controlled_data.sha256",
+      "train_rows": 1455,
+      "validation_rows": 313,
+      "test_rows": 309,
+      "configuration_evidence": "exported source and launch scripts; configuration does not certify a completed experiment",
+      "example_seed": 42,
+      "example_train_index": 1309,
+      "generation": {
+        "max_new_tokens": 2048,
+        "do_sample": false,
+        "reasoning_effort": "low"
+      },
+      "profile": "OSS-ICL",
+      "commands": [
+        "python scripts/09_gpt_oss_evaluation.py --data_dir data --data_manifest configs/gemma4_controlled_data.sha256 --run_dir runs/gptoss_prompting"
+      ],
+      "command_scope": "This single invocation evaluates both tasks and both prompting regimes; run once for all four rows."
+    },
+    {
+      "id": "gptoss20b_one_shot_polarity",
+      "model_alias": "gptoss20b",
+      "model_id": "openai/gpt-oss-20b",
+      "revision": "6cee5e81ee83917806bbde320786a8fb61efebee",
+      "task": "polarity",
+      "regime": "one_shot",
+      "parser": "label-only-v1",
+      "data_manifest": "configs/gemma4_controlled_data.sha256",
+      "train_rows": 1455,
+      "validation_rows": 313,
+      "test_rows": 309,
+      "configuration_evidence": "exported source and launch scripts; configuration does not certify a completed experiment",
+      "example_seed": 42,
+      "example_train_index": 1309,
+      "generation": {
+        "max_new_tokens": 2048,
+        "do_sample": false,
+        "reasoning_effort": "low"
+      },
+      "profile": "OSS-ICL",
+      "commands": [
+        "python scripts/09_gpt_oss_evaluation.py --data_dir data --data_manifest configs/gemma4_controlled_data.sha256 --run_dir runs/gptoss_prompting"
+      ],
+      "command_scope": "This single invocation evaluates both tasks and both prompting regimes; run once for all four rows."
+    },
+    {
+      "id": "gptoss20b_fine_tuning_emotion",
+      "model_alias": "gptoss20b",
+      "model_id": "openai/gpt-oss-20b",
+      "revision": "6cee5e81ee83917806bbde320786a8fb61efebee",
+      "task": "emotion",
+      "regime": "fine_tuning",
+      "parser": "label-only-v1",
+      "data_manifest": "configs/gemma4_controlled_data.sha256",
+      "train_rows": 1455,
+      "validation_rows": 313,
+      "test_rows": 309,
+      "configuration_evidence": "exported source and launch scripts; configuration does not certify a completed experiment",
+      "example_seed": null,
+      "example_train_index": null,
+      "generation": {
+        "max_new_tokens": 2048,
+        "do_sample": false,
+        "reasoning_effort": "low"
+      },
+      "training": {
+        "seed": 42,
+        "epochs": 3,
+        "effective_batch_size": 8,
+        "learning_rate": 0.0002,
+        "microbatch": 1,
+        "gradient_accumulation_steps": 8,
+        "lora_r": 16,
+        "lora_alpha": 32,
+        "lora_dropout": 0.05,
+        "max_length": 512,
+        "packing": false,
+        "checkpoint_selection": "final epoch"
+      },
+      "profile": "OSS-SFT",
+      "commands": [
+        "python scripts/10_gpt_oss_finetuning.py --task emotion --data_dir data --data_manifest configs/gemma4_controlled_data.sha256 --stage smoke --run_dir runs/gptoss_emotion_smoke",
+        "python scripts/10_gpt_oss_finetuning.py --task emotion --data_dir data --data_manifest configs/gemma4_controlled_data.sha256 --stage verify-smoke --run_dir runs/gptoss_emotion_smoke",
+        "python scripts/10_gpt_oss_finetuning.py --task emotion --data_dir data --data_manifest configs/gemma4_controlled_data.sha256 --stage train --run_dir runs/gptoss_emotion_full",
+        "python scripts/10_gpt_oss_finetuning.py --task emotion --data_dir data --data_manifest configs/gemma4_controlled_data.sha256 --stage evaluate --run_dir runs/gptoss_emotion_full"
+      ]
+    },
+    {
+      "id": "gptoss20b_fine_tuning_polarity",
+      "model_alias": "gptoss20b",
+      "model_id": "openai/gpt-oss-20b",
+      "revision": "6cee5e81ee83917806bbde320786a8fb61efebee",
+      "task": "polarity",
+      "regime": "fine_tuning",
+      "parser": "label-only-v1",
+      "data_manifest": "configs/gemma4_controlled_data.sha256",
+      "train_rows": 1455,
+      "validation_rows": 313,
+      "test_rows": 309,
+      "configuration_evidence": "exported source and launch scripts; configuration does not certify a completed experiment",
+      "example_seed": null,
+      "example_train_index": null,
+      "generation": {
+        "max_new_tokens": 2048,
+        "do_sample": false,
+        "reasoning_effort": "low"
+      },
+      "training": {
+        "seed": 42,
+        "epochs": 3,
+        "effective_batch_size": 8,
+        "learning_rate": 0.0002,
+        "microbatch": 1,
+        "gradient_accumulation_steps": 8,
+        "lora_r": 16,
+        "lora_alpha": 32,
+        "lora_dropout": 0.05,
+        "max_length": 512,
+        "packing": false,
+        "checkpoint_selection": "final epoch"
+      },
+      "profile": "OSS-SFT",
+      "commands": [
+        "python scripts/10_gpt_oss_finetuning.py --task polarity --data_dir data --data_manifest configs/gemma4_controlled_data.sha256 --stage smoke --run_dir runs/gptoss_polarity_smoke",
+        "python scripts/10_gpt_oss_finetuning.py --task polarity --data_dir data --data_manifest configs/gemma4_controlled_data.sha256 --stage verify-smoke --run_dir runs/gptoss_polarity_smoke",
+        "python scripts/10_gpt_oss_finetuning.py --task polarity --data_dir data --data_manifest configs/gemma4_controlled_data.sha256 --stage train --run_dir runs/gptoss_polarity_full",
+        "python scripts/10_gpt_oss_finetuning.py --task polarity --data_dir data --data_manifest configs/gemma4_controlled_data.sha256 --stage evaluate --run_dir runs/gptoss_polarity_full"
+      ]
+    },
+    {
+      "id": "llama4scout_zero_shot_emotion",
+      "model_alias": "llama4scout",
+      "model_id": "meta-llama/Llama-4-Scout-17B-16E-Instruct",
+      "revision": "92f3b1597a195b523d8d9e5700e57e4fbb8f20d3",
+      "task": "emotion",
+      "regime": "zero_shot",
+      "parser": "label-only-v1",
+      "data_manifest": "configs/gemma4_controlled_data.sha256",
+      "train_rows": 1455,
+      "validation_rows": 313,
+      "test_rows": 309,
+      "configuration_evidence": "exported source and launch scripts; configuration does not certify a completed experiment",
+      "example_seed": null,
+      "example_train_index": null,
+      "generation": {
+        "max_new_tokens": 20,
+        "do_sample": false
+      },
+      "profile": "SCOUT-ICL",
+      "commands": [
+        "python scripts/07_llama4_scout_smoke.py --expected_gpus 3 --output runs/scout_inference_smoke.json",
+        "python scripts/08_llama4_scout_evaluation.py --data_dir data --data_manifest configs/gemma4_controlled_data.sha256 --run_dir runs/scout_prompting --reference_smoke runs/scout_inference_smoke.json"
+      ],
+      "command_scope": "The evaluator covers both tasks and both prompting regimes; run once for all four rows."
+    },
+    {
+      "id": "llama4scout_zero_shot_polarity",
+      "model_alias": "llama4scout",
+      "model_id": "meta-llama/Llama-4-Scout-17B-16E-Instruct",
+      "revision": "92f3b1597a195b523d8d9e5700e57e4fbb8f20d3",
+      "task": "polarity",
+      "regime": "zero_shot",
+      "parser": "label-only-v1",
+      "data_manifest": "configs/gemma4_controlled_data.sha256",
+      "train_rows": 1455,
+      "validation_rows": 313,
+      "test_rows": 309,
+      "configuration_evidence": "exported source and launch scripts; configuration does not certify a completed experiment",
+      "example_seed": null,
+      "example_train_index": null,
+      "generation": {
+        "max_new_tokens": 20,
+        "do_sample": false
+      },
+      "profile": "SCOUT-ICL",
+      "commands": [
+        "python scripts/07_llama4_scout_smoke.py --expected_gpus 3 --output runs/scout_inference_smoke.json",
+        "python scripts/08_llama4_scout_evaluation.py --data_dir data --data_manifest configs/gemma4_controlled_data.sha256 --run_dir runs/scout_prompting --reference_smoke runs/scout_inference_smoke.json"
+      ],
+      "command_scope": "The evaluator covers both tasks and both prompting regimes; run once for all four rows."
+    },
+    {
+      "id": "llama4scout_one_shot_emotion",
+      "model_alias": "llama4scout",
+      "model_id": "meta-llama/Llama-4-Scout-17B-16E-Instruct",
+      "revision": "92f3b1597a195b523d8d9e5700e57e4fbb8f20d3",
+      "task": "emotion",
+      "regime": "one_shot",
+      "parser": "label-only-v1",
+      "data_manifest": "configs/gemma4_controlled_data.sha256",
+      "train_rows": 1455,
+      "validation_rows": 313,
+      "test_rows": 309,
+      "configuration_evidence": "exported source and launch scripts; configuration does not certify a completed experiment",
+      "example_seed": 42,
+      "example_train_index": 1309,
+      "generation": {
+        "max_new_tokens": 20,
+        "do_sample": false
+      },
+      "profile": "SCOUT-ICL",
+      "commands": [
+        "python scripts/07_llama4_scout_smoke.py --expected_gpus 3 --output runs/scout_inference_smoke.json",
+        "python scripts/08_llama4_scout_evaluation.py --data_dir data --data_manifest configs/gemma4_controlled_data.sha256 --run_dir runs/scout_prompting --reference_smoke runs/scout_inference_smoke.json"
+      ],
+      "command_scope": "The evaluator covers both tasks and both prompting regimes; run once for all four rows."
+    },
+    {
+      "id": "llama4scout_one_shot_polarity",
+      "model_alias": "llama4scout",
+      "model_id": "meta-llama/Llama-4-Scout-17B-16E-Instruct",
+      "revision": "92f3b1597a195b523d8d9e5700e57e4fbb8f20d3",
+      "task": "polarity",
+      "regime": "one_shot",
+      "parser": "label-only-v1",
+      "data_manifest": "configs/gemma4_controlled_data.sha256",
+      "train_rows": 1455,
+      "validation_rows": 313,
+      "test_rows": 309,
+      "configuration_evidence": "exported source and launch scripts; configuration does not certify a completed experiment",
+      "example_seed": 42,
+      "example_train_index": 1309,
+      "generation": {
+        "max_new_tokens": 20,
+        "do_sample": false
+      },
+      "profile": "SCOUT-ICL",
+      "commands": [
+        "python scripts/07_llama4_scout_smoke.py --expected_gpus 3 --output runs/scout_inference_smoke.json",
+        "python scripts/08_llama4_scout_evaluation.py --data_dir data --data_manifest configs/gemma4_controlled_data.sha256 --run_dir runs/scout_prompting --reference_smoke runs/scout_inference_smoke.json"
+      ],
+      "command_scope": "The evaluator covers both tasks and both prompting regimes; run once for all four rows."
+    },
+    {
+      "id": "llama4scout_fine_tuning_emotion",
+      "model_alias": "llama4scout",
+      "model_id": "meta-llama/Llama-4-Scout-17B-16E-Instruct",
+      "revision": "92f3b1597a195b523d8d9e5700e57e4fbb8f20d3",
+      "task": "emotion",
+      "regime": "fine_tuning",
+      "parser": "label-only-v1",
+      "data_manifest": "configs/gemma4_controlled_data.sha256",
+      "train_rows": 1455,
+      "validation_rows": 313,
+      "test_rows": 309,
+      "configuration_evidence": "exported source and launch scripts; configuration does not certify a completed experiment",
+      "example_seed": null,
+      "example_train_index": null,
+      "generation": {
+        "max_new_tokens": 20,
+        "do_sample": false
+      },
+      "training": {
+        "seed": 42,
+        "epochs": 3,
+        "effective_batch_size": 8,
+        "learning_rate": 0.0002,
+        "microbatch": 1,
+        "gradient_accumulation_steps": 8,
+        "lora_r": 16,
+        "lora_alpha": 32,
+        "lora_dropout": 0.05,
+        "max_length": 512,
+        "packing": false,
+        "checkpoint_selection": "final epoch",
+        "fp16_initial_scale": 128
+      },
+      "profile": "SCOUT-SFT",
+      "configuration_note": "Emotion recovery launch configuration; completion is not asserted.",
+      "commands": [
+        "python scripts/11_llama4_scout_finetuning_smoke.py --task emotion --data_dir data --data_manifest configs/gemma4_controlled_data.sha256 --stage smoke --run_dir runs/scout_emotion_smoke",
+        "python scripts/11_llama4_scout_finetuning_smoke.py --task emotion --data_dir data --data_manifest configs/gemma4_controlled_data.sha256 --stage verify-smoke --run_dir runs/scout_emotion_smoke",
+        "python scripts/11_llama4_scout_finetuning_smoke.py --task emotion --data_dir data --data_manifest configs/gemma4_controlled_data.sha256 --stage train --run_dir runs/scout_emotion_full --reference_smoke_dir runs/scout_emotion_smoke --fp16_initial_scale 128",
+        "python scripts/11_llama4_scout_finetuning_smoke.py --task emotion --data_dir data --data_manifest configs/gemma4_controlled_data.sha256 --stage evaluate --run_dir runs/scout_emotion_full --reference_smoke_dir runs/scout_emotion_smoke"
+      ]
+    },
+    {
+      "id": "llama4scout_fine_tuning_polarity",
+      "model_alias": "llama4scout",
+      "model_id": "meta-llama/Llama-4-Scout-17B-16E-Instruct",
+      "revision": "92f3b1597a195b523d8d9e5700e57e4fbb8f20d3",
+      "task": "polarity",
+      "regime": "fine_tuning",
+      "parser": "label-only-v1",
+      "data_manifest": "configs/gemma4_controlled_data.sha256",
+      "train_rows": 1455,
+      "validation_rows": 313,
+      "test_rows": 309,
+      "configuration_evidence": "exported source and launch scripts; configuration does not certify a completed experiment",
+      "example_seed": null,
+      "example_train_index": null,
+      "generation": {
+        "max_new_tokens": 20,
+        "do_sample": false
+      },
+      "training": {
+        "seed": 42,
+        "epochs": 3,
+        "effective_batch_size": 8,
+        "learning_rate": 0.0002,
+        "microbatch": 1,
+        "gradient_accumulation_steps": 8,
+        "lora_r": 16,
+        "lora_alpha": 32,
+        "lora_dropout": 0.05,
+        "max_length": 512,
+        "packing": false,
+        "checkpoint_selection": "final epoch"
+      },
+      "profile": "SCOUT-SFT",
+      "commands": [
+        "python scripts/11_llama4_scout_finetuning_smoke.py --task polarity --data_dir data --data_manifest configs/gemma4_controlled_data.sha256 --stage smoke --run_dir runs/scout_polarity_smoke",
+        "python scripts/11_llama4_scout_finetuning_smoke.py --task polarity --data_dir data --data_manifest configs/gemma4_controlled_data.sha256 --stage verify-smoke --run_dir runs/scout_polarity_smoke",
+        "python scripts/11_llama4_scout_finetuning_smoke.py --task polarity --data_dir data --data_manifest configs/gemma4_controlled_data.sha256 --stage train --run_dir runs/scout_polarity_full --reference_smoke_dir runs/scout_polarity_smoke",
+        "python scripts/11_llama4_scout_finetuning_smoke.py --task polarity --data_dir data --data_manifest configs/gemma4_controlled_data.sha256 --stage evaluate --run_dir runs/scout_polarity_full --reference_smoke_dir runs/scout_polarity_smoke"
+      ]
+    }
+  ]
+}

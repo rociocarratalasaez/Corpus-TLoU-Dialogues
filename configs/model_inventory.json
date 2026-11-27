@@ -1,0 +1,23 @@
+{
+  "gpt": {
+    "gpt-4.1": "gpt-4.1-2025-04-14",
+    "gpt-4.1-mini": "gpt-4.1-mini-2025-04-14",
+    "gpt-4o-mini": "gpt-4o-mini-2024-07-18"
+  },
+  "open_models": {
+    "gemma4": "google/gemma-4-12B-it",
+    "llama3": "meta-llama/Llama-3.1-8B-Instruct",
+    "qwen": "Qwen/Qwen3-8B",
+    "mistral": "mistralai/Mistral-7B-Instruct-v0.3",
+    "qwen35": "Qwen/Qwen3.5-9B",
+    "ministral3": "mistralai/Ministral-3-8B-Instruct-2512-BF16",
+    "gemma4moe": "google/gemma-4-26B-A4B-it",
+    "gptoss20b": "openai/gpt-oss-20b"
+  },
+  "llama4_scout": {
+    "model_id": "meta-llama/Llama-4-Scout-17B-16E-Instruct",
+    "revision": "92f3b1597a195b523d8d9e5700e57e4fbb8f20d3"
+  },
+  "gptoss_revision": "6cee5e81ee83917806bbde320786a8fb61efebee",
+  "note": "Inventario extraído del código local; no acredita la ejecución o disponibilidad de cada modelo. Los scripts son la fuente de configuración efectiva."
+}

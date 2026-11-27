@@ -1,0 +1,14 @@
+{
+  "redactions": [
+    {
+      "file": "gemma4-emotion.freeze.txt",
+      "original_sha256": "6f0dccf8abe434282f5cd1c44cadd7c4133016f81254ab50934dd2ac46441489",
+      "change": "Replaced the packaging local file URL with a comment; no recorded version changed."
+    },
+    {
+      "file": "gemma4-polarity.freeze.txt",
+      "original_sha256": "6f0dccf8abe434282f5cd1c44cadd7c4133016f81254ab50934dd2ac46441489",
+      "change": "Replaced the packaging local file URL with a comment; no recorded version changed."
+    }
+  ]
+}

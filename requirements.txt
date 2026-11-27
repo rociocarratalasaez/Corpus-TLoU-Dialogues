@@ -1,0 +1,17 @@
+# Dependencias directas, restringidas al entorno histórico recuperado.
+# Véase environments/README.md para CUDA y los límites de esta captura.
+-c environments/cluster-constraints.txt
+pandas
+openpyxl
+openai
+torch
+transformers
+tokenizers
+huggingface_hub
+accelerate
+bitsandbytes
+datasets
+peft
+trl
+scikit-learn
+matplotlib

@@ -1,0 +1,33 @@
+{
+  "protocol": {
+    "num_train_epochs": 3,
+    "learning_rate": 0.0002,
+    "effective_batch_size": 8,
+    "per_device_train_batch_size": 1,
+    "gradient_accumulation_steps": 8,
+    "lora_r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "max_length": 512,
+    "packing": false,
+    "seed": 42,
+    "data_seed": 42,
+    "weight_decay": 0.0,
+    "warmup_steps": 0,
+    "lr_scheduler_type": "linear",
+    "optim": "adamw_torch",
+    "loss": "full serialized conversation NLL plus TRL MoE auxiliary loss (0.001)",
+    "checkpoint_selection": "final epoch",
+    "base_precision": "MXFP4 dequantized to FP16",
+    "adapter_precision": "FP32",
+    "lora_targets": "q/k/v/o attention and every expert gate_up/down projection",
+    "topology": "one process, model parallelism; no data parallelism",
+    "gradient_checkpointing": false,
+    "attention_implementation": "eager",
+    "router_aux_loss_coef": 0.001,
+    "reasoning_effort": "low",
+    "expected_optimizer_steps": 546
+  },
+  "source": "results/gptoss20b_finetuning/emotion_23789/train_audit.json",
+  "source_sha256": "99673fc731a89b8fcc80fbdc06ce380022ab3186ad4dc41885c0b2e6c8a79381"
+}

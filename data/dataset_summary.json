@@ -1,0 +1,68 @@
+{
+  "seed": 42,
+  "total": 2077,
+  "polarity": {
+    "train": {
+      "count": 1455,
+      "distribution": {
+        "Negative": 592,
+        "Neutral": 525,
+        "Positive": 338
+      }
+    },
+    "val": {
+      "count": 313,
+      "distribution": {
+        "Positive": 73,
+        "Negative": 127,
+        "Neutral": 113
+      }
+    },
+    "test": {
+      "count": 309,
+      "distribution": {
+        "Neutral": 111,
+        "Positive": 72,
+        "Negative": 126
+      }
+    }
+  },
+  "emotion": {
+    "train": {
+      "count": 1455,
+      "distribution": {
+        "Anger": 219,
+        "Fear": 139,
+        "Neutral": 458,
+        "Empathy": 319,
+        "Sad": 124,
+        "Happy": 54,
+        "Surprised": 142
+      }
+    },
+    "val": {
+      "count": 313,
+      "distribution": {
+        "Empathy": 68,
+        "Sad": 27,
+        "Neutral": 98,
+        "Happy": 12,
+        "Surprised": 31,
+        "Anger": 47,
+        "Fear": 30
+      }
+    },
+    "test": {
+      "count": 309,
+      "distribution": {
+        "Neutral": 98,
+        "Empathy": 68,
+        "Anger": 47,
+        "Surprised": 30,
+        "Sad": 26,
+        "Fear": 29,
+        "Happy": 11
+      }
+    }
+  }
+}

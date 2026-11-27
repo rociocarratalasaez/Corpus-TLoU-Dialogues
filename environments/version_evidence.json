@@ -1,0 +1,62 @@
+{
+  "results/gemma4_batch8_20261102/emotion_22855/batch_audit.json": {
+    "source_sha256": "f7d1edeadefdcc28c55bc9cc61cee9a27229f6fa4f30f30725501a5702b397c6",
+    "versions": {
+      "torch": "2.6.0+cu124",
+      "transformers": "5.14.1",
+      "trl": "1.9.0",
+      "peft": "0.19.1",
+      "accelerate": "1.14.0",
+      "bitsandbytes": "0.49.2"
+    }
+  },
+  "results/gemma4_batch8_20261102/polarity_22854/batch_audit.json": {
+    "source_sha256": "d3a98a94ee7cbdb3ae85d836f320a00c66bdb5c2a621348fc6f53bd613713c55",
+    "versions": {
+      "torch": "2.6.0+cu124",
+      "transformers": "5.14.1",
+      "trl": "1.9.0",
+      "peft": "0.19.1",
+      "accelerate": "1.14.0",
+      "bitsandbytes": "0.49.2"
+    }
+  },
+  "results/llama4scout_22879/evaluation_audit.json": {
+    "source_sha256": "b12df96e85649fa48599cabc2231da335b2facaf9ab2fee0e86c04155a2e735d",
+    "versions": {
+      "torch": "2.6.0+cu124",
+      "transformers": "5.14.1",
+      "huggingface_hub": "1.24.0",
+      "bitsandbytes": "0.49.2",
+      "accelerate": "1.14.0"
+    }
+  },
+  "results/gptoss20b_23783/evaluation_audit.json": {
+    "source_sha256": "d30d6d1bea82b34712744c5c0e3092baf1996e90e32cab0650a04ebc2cedfa79",
+    "versions": {
+      "torch": "2.6.0+cu124",
+      "transformers": "5.14.1",
+      "accelerate": "1.14.0",
+      "huggingface-hub": "1.24.0"
+    }
+  },
+  "results/gptoss20b_finetuning/emotion_23789/train_audit.json": {
+    "source_sha256": "99673fc731a89b8fcc80fbdc06ce380022ab3186ad4dc41885c0b2e6c8a79381",
+    "versions": {
+      "torch": "2.6.0+cu124",
+      "transformers": "5.14.1",
+      "accelerate": "1.14.0",
+      "huggingface-hub": "1.24.0"
+    }
+  },
+  "jobs/scout_finetuning/validated_23803/smoke_audit.json": {
+    "source_sha256": "1170ab2f9caafc3707c1c4d853d235e94af692ece8db89542ff6e1d087c5ca09",
+    "versions": {
+      "torch": "2.6.0+cu124",
+      "transformers": "5.14.1",
+      "huggingface_hub": "1.24.0",
+      "bitsandbytes": "0.49.2",
+      "accelerate": "1.14.0"
+    }
+  }
+}

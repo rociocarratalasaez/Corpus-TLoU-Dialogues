@@ -1,0 +1,30 @@
+TLoU — política común label-only-v1
+
+Todas las familias y regímenes usan scripts/prediction_scoring.py. La entrada es
+PRED_RAW, nunca la predicción ya interpretada ni la etiqueta verdadera.
+
+Se acepta exactamente una etiqueta del vocabulario de la tarea. Se ignoran
+mayúsculas/minúsculas y espacios exteriores. Se toleran comillas emparejadas
+rectas/tipográficas, delimitadores de código inline, negrita ** o __, un bloque
+de código sin lenguaje o text/plaintext, y un punto final. No se eliminan palabras
+internas, no se buscan subcadenas, no se convierten sinónimos ni se decide entre
+etiquetas múltiples. Un máximo de ocho pasos de limpieza limita el anidamiento.
+
+Ejemplos válidos: Neutral, 'neutral', **Neutral**., y "Fear".
+Ejemplos inválidos: The emotion is Fear.; Neutral. This is not negative.;
+Happy or Sad; Trust; angry; objetos JSON; texto con respuesta vacía.
+La elección es estricta porque el prompt solicita una etiqueta. Penaliza las
+explicaciones aunque pudieran expresar una decisión correcta; no debe describirse
+el resultado como reconocimiento afectivo independiente del cumplimiento de formato.
+Es una corrección retrospectiva del protocolo, no un análisis preregistrado.
+
+Sentinel: __INVALID__. Estados: valid, invalid, empty, error, missing_raw, dry_run.
+Inválidos y errores cuentan como incorrectos en accuracy y como FN de la clase
+verdadera. No son una nueva clase del macro promedio. Las matrices tienen columna
+de predicción inválida para no perder filas. Los denominadores nulos dan cero.
+Nunca se imputan vacíos/errores como Positive o Anger.
+
+scripts/09_rescore_predictions.py exige un inventario explícito: verifica los SHA-256
+de los originales y de los seis JSONL, la correspondencia exacta con el test,
+ausencia de dry-runs y presencia real de PRED_RAW. Rechaza una salida existente,
+no modifica originales y no llama a OpenAI ni carga modelos.

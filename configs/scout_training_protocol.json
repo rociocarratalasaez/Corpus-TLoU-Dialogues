@@ -1,0 +1,45 @@
+{
+  "protocol": {
+    "model_id": "meta-llama/Llama-4-Scout-17B-16E-Instruct",
+    "revision": "92f3b1597a195b523d8d9e5700e57e4fbb8f20d3",
+    "num_train_epochs_full_run": 3,
+    "expected_full_optimizer_steps": 546,
+    "learning_rate": 0.0002,
+    "per_device_train_batch_size": 1,
+    "gradient_accumulation_steps": 8,
+    "effective_batch_size": 8,
+    "lora_r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "lora_targets": "^language_model\\.model\\.layers\\.\\d+\\..*\\.(q_proj|k_proj|v_proj|o_proj|gate_proj|up_proj|gate_up_proj|down_proj)$",
+    "max_length": 512,
+    "packing": false,
+    "seed": 42,
+    "weight_decay": 0.0,
+    "warmup_steps": 0,
+    "lr_scheduler_type": "linear",
+    "optim": "adamw_torch",
+    "loss": "full serialized conversation causal NLL",
+    "loss_normalization": "mean microbatch NLL; Trainer divides by actual accumulation steps before backward",
+    "router_aux_loss_coef": 0.0,
+    "checkpoint_selection_full_run": "final epoch, no test-based selection",
+    "base_weights": "double-quantized NF4; FP16 compute",
+    "nonquantized_parameters": "PEFT k-bit preparation (FP32)",
+    "adapter_precision": "FP32",
+    "gradient_checkpointing": true,
+    "gradient_checkpointing_kwargs": {
+      "use_reentrant": false,
+      "preserve_rng_state": true
+    },
+    "training_layers_per_gpu": [
+      10,
+      14,
+      14,
+      10
+    ],
+    "topology": "one process, four GPUs, model parallelism only",
+    "planned_test_protocol": "309 examples; greedy; max_new_tokens=20; label-only-v1; invalid counts as error"
+  },
+  "source": "jobs/scout_finetuning/validated_23803/smoke_audit.json",
+  "source_sha256": "1170ab2f9caafc3707c1c4d853d235e94af692ece8db89542ff6e1d087c5ca09"
+}
