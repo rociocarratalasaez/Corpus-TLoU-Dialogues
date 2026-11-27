@@ -1,11 +1,11 @@
-# Autoría y licencia
+# Attribution and License
 
 CORPUS-TLOU-DIALOGUES © 2026 by Noemí Merayo, Rosalía Cotelo, Rocío Carratalá-Sáez.
 
-El README del proyecto de origen declara **Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)**. Esta distribución conserva esa licencia para el código, documentación y materiales del corpus aportados por el proyecto. El texto completo está en `LICENSE`; las condiciones oficiales están en https://creativecommons.org/licenses/by-nc-sa/4.0/.
+The original project's README declares **Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)**. This distribution retains that license for the code, documentation, and corpus materials contributed by the project. The full text is provided in `LICENSE`; the official terms are available at [Creative Commons](https://creativecommons.org/licenses/by-nc-sa/4.0/).
 
-La procedencia local de la declaración es `Antigravity/Corpus-TLoU-Dialogues/README.md`, dentro del directorio de trabajo original. Se conserva su declaración en `docs/UPSTREAM_LICENSE.txt`.
+The local source of this declaration is `Antigravity/Corpus-TLoU-Dialogues/README.md` within the original workspace. The declaration is preserved in `docs/UPSTREAM_LICENSE.txt`.
 
-Cambios de esta distribución: selección del código de experimentos, incorporación de particiones ya preparadas, inventario de configuraciones, documentación de reproducción y restricciones de dependencias. Las particiones se copiaron sin cambios. Tras la copia inicial, el código y los lanzadores se reorganizaron en `scripts/` y `cluster/`, con ajustes de rutas; se mantienen los parámetros de los experimentos. Las rutas personales se sustituyeron por variables configurables y se omitió una ruta de compilación en las capturas públicas del entorno, dejando constancia de esa edición. No se atribuye a las autoras la validación de esta nueva documentación.
+Changes in this distribution include selecting the experiment code, incorporating previously prepared dataset splits, creating a configuration inventory, documenting reproduction steps, and adding dependency constraints. The dataset splits were copied without changes. After the initial copy, the code and launchers were reorganized into `scripts/` and `cluster/`, with path adjustments; experimental parameters were preserved. Personal paths were replaced with configurable variables, and a build path was omitted from the public environment snapshots, with that edit documented. Validation of this new documentation is not attributed to the original authors.
 
-El alcance sobre los diálogos y los materiales de terceros se detalla en `docs/DATA_USAGE.md`. Las bibliotecas y los modelos base conservan sus propias licencias; no se incluyen sus pesos. La licencia del paquete no sustituye sus términos.
+The scope regarding dialogue content and third-party materials is detailed in `docs/DATA_USAGE.md`. Libraries and base models retain their own licenses; their weights are not included. The package license does not replace their terms.
