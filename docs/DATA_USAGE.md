@@ -11,5 +11,3 @@ The labels in `assistant` messages and the `TRUE_LABEL` column are reference ann
 The corpus license declaration does not imply that the authors hold all rights to the video game dialogue. No additional license is granted over the video game, its trademarks, or other third-party materials. The scope of the original declaration is preserved, and this package is not presented as authorized by the video game's rights holders.
 
 Suggested attribution: “CORPUS-TLOU-DIALOGUES, Noemí Merayo, Rosalía Cotelo, and Rocío Carratalá-Sáez, 2026. CC BY-NC-SA 4.0. Dataset splits prepared for emotion and polarity classification experiments.”
-
-The original README mentions an article submitted to a journal but provides neither a published reference nor a DOI. No bibliographic reference has been invented; one can be added when a verified reference becomes available.
