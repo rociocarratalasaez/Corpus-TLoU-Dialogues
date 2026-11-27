@@ -23,20 +23,20 @@ The Scout emotion protocol includes `--fp16_initial_scale 128`, documented in th
 
 ## Model Identifiers and Revisions
 
-| Alias | Identifier | Recorded revision |
-|---|---|---|
-| `gpt-4.1` | `gpt-4.1-2025-04-14` | Dated snapshot in the API identifier |
-| `gpt-4.1-mini` | `gpt-4.1-mini-2025-04-14` | Dated snapshot in the API identifier |
-| `gpt-4o-mini` | `gpt-4o-mini-2024-07-18` | Dated snapshot in the API identifier |
-| `gemma4` | `google/gemma-4-12B-it` | `707f0a3b8a3c7ad586ed01e27eafbad8a27dd0f7` |
-| `llama3` | `meta-llama/Llama-3.1-8B-Instruct` | Not recorded in the exported evidence |
-| `qwen` | `Qwen/Qwen3-8B` | Not recorded in the exported evidence |
-| `mistral` | `mistralai/Mistral-7B-Instruct-v0.3` | Not recorded in the exported evidence |
-| `qwen35` | `Qwen/Qwen3.5-9B` | Not recorded in the exported evidence |
-| `ministral3` | `mistralai/Ministral-3-8B-Instruct-2512-BF16` | Not recorded in the exported evidence |
-| `gemma4moe` | `google/gemma-4-26B-A4B-it` | Not recorded in the exported evidence |
-| `gptoss20b` | `openai/gpt-oss-20b` | `6cee5e81ee83917806bbde320786a8fb61efebee` |
-| `llama4scout` | `meta-llama/Llama-4-Scout-17B-16E-Instruct` | `92f3b1597a195b523d8d9e5700e57e4fbb8f20d3` |
+| Alias | Identifier |
+|---|---|
+| `gpt-4.1` | `gpt-4.1-2025-04-14` |
+| `gpt-4.1-mini` | `gpt-4.1-mini-2025-04-14` |
+| `gpt-4o-mini` | `gpt-4o-mini-2024-07-18` |
+| `gemma4` | `google/gemma-4-12B-it` |
+| `llama3` | `meta-llama/Llama-3.1-8B-Instruct` |
+| `qwen` | `Qwen/Qwen3-8B` |
+| `mistral` | `mistralai/Mistral-7B-Instruct-v0.3` |
+| `qwen35` | `Qwen/Qwen3.5-9B` |
+| `ministral3` | `mistralai/Ministral-3-8B-Instruct-2512-BF16` |
+| `gemma4moe` | `google/gemma-4-26B-A4B-it` |
+| `gptoss20b` | `openai/gpt-oss-20b` |
+| `llama4scout` | `meta-llama/Llama-4-Scout-17B-16E-Instruct` |
 
 The Gemma revision comes from the two controlled-training audits. The generic loader does not pin it through a `revision` argument: use a local copy of that snapshot with `--model_id /path/to/snapshot` to reproduce it. Scout and GPT-OSS validate their revisions in their dedicated loaders. No revisions have been invented for the other model families.
 
