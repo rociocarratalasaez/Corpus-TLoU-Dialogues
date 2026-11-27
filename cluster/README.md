@@ -1,38 +1,38 @@
-# Configurar las rutas del clúster
+# Configuring Cluster Paths
 
-Los lanzadores cargan `cluster/config.sh`. No contienen rutas de un usuario concreto. Desde la raíz del proyecto:
+Launchers load `cluster/config.sh`. They do not contain paths tied to a specific user. From the project root:
 
 ```bash
 cp cluster/local.env.example.sh cluster/local.env.sh
 ```
 
-Editar `cluster/local.env.sh` con las rutas de la instalación. Este archivo está excluido por `.gitignore`; no se distribuye con el proyecto. Las variables también pueden exportarse en la terminal antes de ejecutar un lanzador. Si el archivo local asigna una variable, esa asignación prevalece sobre su valor previo en el entorno.
+Edit `cluster/local.env.sh` to match your installation. This file is excluded by `.gitignore` and is not distributed with the project. Variables can also be exported in the terminal before running a launcher. If the local file assigns a variable, that assignment overrides its previous environment value.
 
-| Variable | Valor predeterminado / función |
+| Variable | Default value / purpose |
 |---|---|
-| `TLOU_CONDA_ROOT` | `${HOME}/miniforge3`; debe contener `etc/profile.d/conda.sh`. |
-| `TLOU_CONDA_ENV` | `llm`; nombre o ruta del entorno que se activa. |
-| `TLOU_ACTIVATE_CONDA` | `1`; usar `0` si el entorno ya está activado y su Python se transmite al trabajo. |
-| `TLOU_CACHE_ROOT` | `.cache/` dentro del proyecto; directorio base de las cachés. |
-| `HF_HUB_CACHE` | Si ya está definida, se conserva; si no, `${TLOU_CACHE_ROOT}/huggingface/hub`. |
-| `TRANSFORMERS_CACHE` | Si ya está definida, se conserva; si no, `${TLOU_CACHE_ROOT}/huggingface/transformers`. |
-| `TORCH_HOME` | Si ya está definida, se conserva; si no, `${TLOU_CACHE_ROOT}/torch`. |
-| `TLOU_SCRATCH_BASE` | `${TMPDIR}` si está definida, o `/tmp`; base para los temporales de Scout. |
-| `TLOU_LOCAL_CONFIG` | Ruta absoluta opcional a otro archivo de configuración local. |
+| `TLOU_CONDA_ROOT` | `${HOME}/miniforge3`; must contain `etc/profile.d/conda.sh`. |
+| `TLOU_CONDA_ENV` | `llm`; name or path of the environment to activate. |
+| `TLOU_ACTIVATE_CONDA` | `1`; use `0` if the environment is already activated and its Python is available to the job. |
+| `TLOU_CACHE_ROOT` | `.cache/` within the project; base directory for caches. |
+| `HF_HUB_CACHE` | Preserved if already set; otherwise `${TLOU_CACHE_ROOT}/huggingface/hub`. |
+| `TRANSFORMERS_CACHE` | Preserved if already set; otherwise `${TLOU_CACHE_ROOT}/huggingface/transformers`. |
+| `TORCH_HOME` | Preserved if already set; otherwise `${TLOU_CACHE_ROOT}/torch`. |
+| `TLOU_SCRATCH_BASE` | `${TMPDIR}` if set, or `/tmp`; base directory for Scout temporary files. |
+| `TLOU_LOCAL_CONFIG` | Optional absolute path to a different local configuration file. |
 
-Usar rutas absolutas, incluso cuando contienen espacios: algunos trabajos cambian al directorio de una copia temporal del código. La configuración solo define rutas y activa el entorno cuando lo solicita el lanzador; no instala Conda ni descarga modelos.
+Use absolute paths, including when they contain spaces: some jobs switch to the directory containing a temporary code snapshot. The configuration only defines paths and activates the environment when requested by the launcher; it does not install Conda or download models.
 
-Los trabajos de Scout crean directorios separados por usuario, tarea e identificador de trabajo bajo `TLOU_SCRATCH_BASE`. Las comprobaciones de espacio libre consultan esa misma ubicación. Elegir almacenamiento local con capacidad suficiente; sus límites de 25/40 GiB se conservan.
+Scout jobs create separate directories by user, task, and job ID under `TLOU_SCRATCH_BASE`. Free-space checks use that same location. Choose local storage with sufficient capacity; the 25/40 GiB thresholds are retained.
 
-## Enviar un trabajo
+## Submitting a Job
 
-Ejecutar desde la raíz del proyecto, después de configurar las rutas y preparar el entorno:
+Run from the project root after configuring paths and preparing the environment:
 
 ```bash
 mkdir -p logs
 sbatch cluster/submit_gemma4_controlled_ft.sbatch polarity
 ```
 
-Las directivas de partición, cuenta, GPU, memoria y tiempo siguen siendo ejemplos del entorno experimental. Adaptarlas al clúster o sobrescribirlas con opciones de `sbatch`. Si hace falta un nodo concreto, añadir `--nodelist=NOMBRE_DEL_NODO` al comando; ya no se fija un nombre de nodo en los lanzadores de Scout. Slurm no expande variables de shell dentro de las directivas `#SBATCH`.
+The partition, account, GPU, memory, and time directives remain examples from the experimental environment. Adapt them to your cluster or override them with `sbatch` options. To select a specific node, add `--nodelist=NODE_NAME` to the command; Scout launchers no longer hard-code a node name. Slurm does not expand shell variables inside `#SBATCH` directives.
 
-Los lanzadores offline necesitan los modelos descargados previamente en la caché configurada. Las auditorías de smoke que exigen algunos trabajos deben generarse de nuevo, como se explica en el README principal. Las claves de API se configuran externamente; no se incluyen en esta plantilla.
+Offline launchers require models to be downloaded into the configured cache beforehand. Smoke-test audits required by some jobs must be generated again, as explained in the main README. API keys are configured externally and are not included in this template.

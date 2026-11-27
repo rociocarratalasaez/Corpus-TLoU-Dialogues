@@ -1,16 +1,16 @@
-# Ejemplo mínimo: GPT-4.1-mini, polaridad, zero-shot
+# Minimal Example: GPT-4.1-mini, Polarity, Zero-Shot
 
-Este ejemplo utiliza `scripts/01_gpt_zero_shot.py` y los 309 diálogos de `data/test_polarity.jsonl`. Ejecutar los comandos desde la raíz de `modelos_github`.
+This example uses `scripts/01_gpt_zero_shot.py` and the 309 dialogues in `data/test_polarity.jsonl`. Run commands from the root of `modelos_github`.
 
-## Requisitos
+## Requirements
 
-- Un equipo con CPU y Python 3.10 o posterior. No necesita GPU, CUDA ni pesos locales.
-- Los archivos del paquete, incluida la carpeta `data/`.
-- Para la ejecución real: el paquete `openai`, conexión a Internet y `OPENAI_API_KEY` configurada en el entorno con acceso al modelo `gpt-4.1-mini-2025-04-14`.
+- A computer with a CPU and Python 3.10 or later. No GPU, CUDA, or local model weights are needed.
+- The package files, including the `data/` directory.
+- For real inference: the `openai` package, an Internet connection, and `OPENAI_API_KEY` set in the environment with access to `gpt-4.1-mini-2025-04-14`.
 
-## Primera ejecución sin llamadas a la API
+## First Run Without API Calls
 
-El modo `--dry_run` utiliza únicamente la biblioteca estándar de Python. No hace falta instalar las dependencias de entrenamiento.
+The `--dry_run` mode uses only the Python standard library. Training dependencies do not need to be installed.
 
 ```bash
 python3 scripts/01_gpt_zero_shot.py \
@@ -22,7 +22,7 @@ python3 scripts/01_gpt_zero_shot.py \
   --dry_run
 ```
 
-La consola termina indicando `Processed 309/309` y que se ha guardado una salida de prueba sin calcular accuracy. Se generan estos dos archivos:
+The console ends with `Processed 309/309` and a message indicating that dry-run output was saved without computing accuracy. Two files are generated:
 
 ```text
 results/minimal_example_dry_run/
@@ -30,17 +30,17 @@ results/minimal_example_dry_run/
 └── gpt_gpt-4.1-mini_zero_shot_polarity.csv.metadata.json
 ```
 
-El CSV contiene 309 filas de datos con `PRED_RAW=DRY_RUN`, `PREDICTION_STATUS=dry_run` e `IS_DRY_RUN=1`. No contiene inferencias reales ni debe utilizarse para calcular métricas. El JSON registra el modelo, la configuración, el hash del test y los tiempos; su campo `usage.requests` cuenta las filas procesadas incluso en este modo, no llamadas efectivas a la API.
+The CSV contains 309 data rows with `PRED_RAW=DRY_RUN`, `PREDICTION_STATUS=dry_run`, and `IS_DRY_RUN=1`. It contains no real inference results and must not be used to compute metrics. The JSON records the model, configuration, test-file hash, and timing information; its `usage.requests` field counts processed rows even in this mode, rather than actual API calls.
 
-## Ejecutar la clasificación real
+## Running Real Classification
 
-En un entorno virtual activado, instalar solo el SDK necesario, usando las versiones documentadas en el paquete:
+In an activated virtual environment, install only the required SDK, using the versions documented in the package:
 
 ```bash
 python3 -m pip install -c environments/cluster-constraints.txt openai
 ```
 
-Con `OPENAI_API_KEY` ya configurada externamente, ejecutar el mismo experimento sin `--dry_run` y con un directorio diferente:
+With `OPENAI_API_KEY` already configured externally, run the same experiment without `--dry_run` and with a different output directory:
 
 ```bash
 python3 scripts/01_gpt_zero_shot.py \
@@ -51,8 +51,8 @@ python3 scripts/01_gpt_zero_shot.py \
   --output_dir results/minimal_example_real
 ```
 
-Esta ejecución envía los 309 textos de test a la API, con temperatura 0 y un máximo de 20 tokens de respuesta por texto. Consume uso de API y puede reintentar peticiones fallidas. El tiempo depende del servicio y sus límites.
+This run sends all 309 test texts to the API, using temperature 0 and a maximum of 20 response tokens per text. It incurs API usage and may retry failed requests. Runtime depends on the service and its limits.
 
-Genera los mismos dos nombres de archivo bajo `results/minimal_example_real/`, ahora con respuestas reales e `IS_DRY_RUN=0`; la consola muestra la accuracy. Los errores de petición quedan marcados en el CSV, por lo que terminar el proceso no implica que todas las peticiones hayan tenido éxito.
+It generates the same two filenames under `results/minimal_example_real/`, now with real responses and `IS_DRY_RUN=0`; the console reports accuracy. Request errors are marked in the CSV, so process completion does not imply that every request succeeded.
 
-Usar un directorio de salida nuevo en cada repetición: este script puede sobrescribir archivos existentes. Las salidas bajo `results/` están excluidas por `.gitignore` y no se incluyen en el paquete publicado. Para evaluar emoción, cambiar `--task polarity` por `--task emotion` y elegir otro directorio de salida.
+Use a new output directory for each repeat run: this script can overwrite existing files. Outputs under `results/` are excluded by `.gitignore` and are not included in the published package. To evaluate emotion, replace `--task polarity` with `--task emotion` and choose another output directory.

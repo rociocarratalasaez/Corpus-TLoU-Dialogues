@@ -1,31 +1,31 @@
-# Entorno registrado
+# Recorded Environment
 
-Los dos archivos `gemma4-*.freeze.txt` proceden de `environment.txt`, generado con `python -m pip freeze` por los entrenamientos controlados del 2 de noviembre de 2026. Se recuperaron del clúster el 24 de noviembre de 2026. Ambas capturas públicas son idénticas. Se ha sustituido únicamente la ruta de compilación local de `packaging` por un comentario; los hashes anteriores a esta limpieza están en `redaction_notes.json`.
+The two `gemma4-*.freeze.txt` files originate from `environment.txt`, generated with `python -m pip freeze` during the controlled training runs on November 2, 2026. They were retrieved from the cluster on November 24, 2026. Both public snapshots are identical. Only the local build path for `packaging` has been replaced with a comment; hashes from before this cleanup are recorded in `redaction_notes.json`.
 
-Rutas de procedencia en el servidor de experimentos:
+Source paths on the experiment server:
 
 - `runs/gemma4_batch8_20261102/emotion_22855/environment.txt`
 - `runs/gemma4_batch8_20261102/polarity_22854/environment.txt`
 
-Las rutas anteriores son relativas al proyecto de origen; se omite su directorio personal absoluto. No se ha sustituido el registro histórico por un freeze del entorno actual.
+These paths are relative to the original project; its absolute user directory is omitted. The historical record has not been replaced with a freeze of the current environment.
 
-`cluster-constraints.txt` conserva todas las líneas con versiones exactas. El registro original de `packaging` contenía una ruta local de compilación, no una versión. Esa ruta se ha omitido en las copias públicas y el paquete sigue excluido de las restricciones, sin inventar una versión. El archivo `version_evidence.json` contiene solo versiones y procedencia extraídas de auditorías; no contiene métricas, predicciones ni pérdidas.
+`cluster-constraints.txt` preserves all entries with exact versions. The original `packaging` entry contained a local build path rather than a version. That path has been omitted from the public copies, and the package remains excluded from the constraints without inventing a version. `version_evidence.json` contains only versions and provenance extracted from audits; it contains no metrics, predictions, or losses.
 
-## Instalación
+## Installation
 
-La captura corresponde a Linux con GPU NVIDIA V100 y PyTorch `2.6.0+cu124`. Instalar primero el paquete CUDA correspondiente y después las dependencias del proyecto, desde la raíz:
+The snapshot corresponds to Linux with NVIDIA V100 GPUs and PyTorch `2.6.0+cu124`. Install the matching CUDA packages first, then the project dependencies, from the project root:
 
 ```bash
 python -m pip install torch==2.6.0 torchvision==0.21.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cu124
 python -m pip install -r requirements.txt
 ```
 
-Para intentar reconstruir también los paquetes secundarios de la captura:
+To attempt to reconstruct the additional packages in the snapshot as well:
 
 ```bash
 python -m pip install -r environments/cluster-constraints.txt
 ```
 
-La disponibilidad actual de todas las versiones no se ha comprobado instalándolas. El freeze no registra Python, el controlador NVIDIA ni todas las bibliotecas del sistema; por ello no es una imagen completa del entorno. No es una especificación para macOS.
+The current availability of every version has not been verified by installing them. The freeze does not record Python, the NVIDIA driver, or all system libraries, so it is not a complete environment image. It is not a specification for macOS.
 
-Las auditorías de Scout y GPT-OSS coinciden en las versiones que registraron (véase `version_evidence.json`), pero no constituyen un freeze completo de esos trabajos. La versión del SDK de las llamadas GPT realizadas desde el equipo local tampoco se acredita con el freeze del clúster. Estas diferencias quedan explícitas para no atribuir un entorno exacto a ejecuciones sin esa evidencia.
+The Scout and GPT-OSS audits agree on the versions they recorded (see `version_evidence.json`), but they do not provide complete freezes for those jobs. The SDK version used for GPT API calls made from the local computer is also not established by the cluster freeze. These limitations are stated explicitly to avoid attributing an exact environment to runs without supporting evidence.

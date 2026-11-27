@@ -1,5 +1,5 @@
-# Dependencias directas, restringidas al entorno histórico recuperado.
-# Véase environments/README.md para CUDA y los límites de esta captura.
+# Direct dependencies, constrained to the recovered historical environment.
+# See environments/README.md for CUDA setup and snapshot limitations.
 -c environments/cluster-constraints.txt
 pandas
 openpyxl

@@ -62,7 +62,7 @@ echo "[INFO] Using GPUs: ${CUDA_VISIBLE_DEVICES}"
 
 # Environment activation is performed before the initial checks.
 
-# RCS
+# Post-activation environment checks
 echo "===== AFTER CONDA ====="
 
 which python
